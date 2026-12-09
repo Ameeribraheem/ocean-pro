@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCEAN PRO — أوشن برو لإدارة الشحن البحري واللوجستيات</title>
+  <!-- Google Fonts: Cairo (Arabic) & Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons UMD CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#081424', 900: '#0A192F', 800: '#132A47', 700: '#1B3A5C' },
+            gold: { 400: '#F3D578', 500: '#D4AF37', 600: '#B59024' },
+            ocean: { blue: '#2563EB', teal: '#0D9488' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html[dir="rtl"] body { font-family: 'Cairo', 'Inter', sans-serif; }
+    html[dir="ltr"] body { font-family: 'Inter', 'Cairo', sans-serif; }
+    body {
+      background-color: #081424;
+      color: #172B4D;
+      overflow-x: hidden;
+    }
+    /* Custom Luxury Navy & Gold Fixed Backdrop */
+    #luxury-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 20% 25%, #163357 0%, #0D2038 45%, #071221 100%);
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .glass-sidebar {
+      background: rgba(8, 20, 36, 0.93);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-inline-end: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .glass-header {
+      background: rgba(10, 25, 47, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .erp-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 8px 30px rgba(4, 12, 24, 0.28);
+    }
+    .gold-border-glow {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.14);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(10, 25, 47, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(243, 213, 120, 0.75); }
+    @media print {
+      .no-print, #luxury-bg { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .erp-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-sm antialiased">
+
+  <!-- Luxury Maritime Navy & Gold Geometric SVG Background -->
+  <div id="luxury-bg" aria-hidden="true">
+    <svg class="w-full h-full object-cover" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#D4AF37" stop-opacity="0" />
+          <stop offset="50%" stop-color="#F3D578" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="goldLineSoft" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F3D578" stop-opacity="0" />
+          <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+        </linearGradient>
+        <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <linearGradient id="panelShade" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1A3A63" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#06101F" stop-opacity="0.05" />
+        </linearGradient>
+      </defs>
+
+      <!-- Subtle Architectural Diagonal Planes -->
+      <polygon points="960,0 1440,0 1440,340 1240,180" fill="url(#panelShade)" />
+      <polygon points="0,560 220,740 520,900 0,900" fill="url(#panelShade)" />
+
+      <!-- Isometric 3D Shipping Container & Geometric Frame Watermark (Right Side) -->
+      <g transform="translate(930, 175) scale(1.18)" opacity="0.16" fill="#648BB8" stroke="#8FB4DE" stroke-width="1.5">
+        <!-- Outer Geometric Frame -->
+        <path d="M 30 90 L 230 90 L 230 10 L 270 50 L 270 360 L 230 400 L 230 140 L 70 140 L 70 380 L 30 340 Z" fill="#1E3F66" stroke="none" />
+        <path d="M 310 90 L 370 165 L 310 380 L 275 380 L 330 175 L 275 90 Z" fill="#1E3F66" stroke="none" />
+        <!-- Isometric 3D Container -->
+        <g transform="translate(95, 165)">
+          <!-- Top Face -->
+          <polygon points="0,42 105,0 195,38 90,80" fill="#2A507A" stroke="#7DA5D4" stroke-width="1.2" />
+          <!-- Front/Left Face (Doors) -->
+          <polygon points="0,42 90,80 90,152 0,114" fill="#1A3657" stroke="#7DA5D4" stroke-width="1.2" />
+          <line x1="45" y1="61" x2="45" y2="133" stroke="#081424" stroke-width="3" />
+          <line x1="22" y1="66" x2="22" y2="112" stroke="#7DA5D4" stroke-width="2" />
+          <line x1="68" y1="86" x2="68" y2="132" stroke="#7DA5D4" stroke-width="2" />
+          <!-- Right Side Face (Corrugated) -->
+          <polygon points="90,80 195,38 195,110 90,152" fill="#22436B" stroke="#7DA5D4" stroke-width="1.2" />
+          <line x1="112" y1="71" x2="112" y2="143" stroke="#0B1D33" stroke-width="2.5" />
+          <line x1="134" y1="62" x2="134" y2="134" stroke="#0B1D33" stroke-width="2.5" />
+          <line x1="156" y1="53" x2="156" y2="125" stroke="#0B1D33" stroke-width="2.5" />
+          <line x1="178" y1="44" x2="178" y2="116" stroke="#0B1D33" stroke-width="2.5" />
+        </g>
+      </g>
+
+      <!-- Top-Right Glowing Metallic Gold Geometric Lines -->
+      <g filter="url(#goldGlow)">
+        <line x1="940" y1="0" x2="1440" y2="210" stroke="url(#goldLine)" stroke-width="1.8" />
+        <line x1="1265" y1="0" x2="1440" y2="495" stroke="url(#goldLine)" stroke-width="1.8" />
+        <line x1="890" y1="115" x2="1345" y2="115" stroke="url(#goldLineSoft)" stroke-width="1.1" />
+        <line x1="1315" y1="95" x2="1315" y2="560" stroke="url(#goldLineSoft)" stroke-width="1.1" />
+      </g>
+
+      <!-- Bottom-Left Glowing Metallic Gold Geometric Lines -->
+      <g filter="url(#goldGlow)">
+        <line x1="0" y1="360" x2="185" y2="900" stroke="url(#goldLine)" stroke-width="1.8" />
+        <line x1="0" y1="680" x2="520" y2="900" stroke="url(#goldLine)" stroke-width="1.8" />
+        <line x1="105" y1="765" x2="585" y2="765" stroke="url(#goldLineSoft)" stroke-width="1.1" />
+        <line x1="125" y1="330" x2="125" y2="800" stroke="url(#goldLineSoft)" stroke-width="1.1" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Main App Container -->
+  <div id="app" class="min-h-screen flex flex-col w-full"></div>
+
+  <!-- Global Modal Container -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto no-print"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="fixed bottom-4 end-4 z-50 flex flex-col gap-2 no-print"></div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE BILINGUAL DICTIONARY (100% ARABIC DEFAULT RTL + 100% ENGLISH LTR)
+    // =========================================================================
+    const T = {
+      ar: {
+        brand: 'أوشن برو',
+        tagline: 'عمليات بحرية ذكية. تحكم لوجستي كامل.',
+        langBtn: 'English',
+        searchPlaceholder: 'بحث شامل: تجار، سفن، حجوزات، شحنات، حاويات، سيارات، فواتير...',
+        allBranches: 'جميع الفروع',
+        notifications: 'الإشعارات',
+        markAllRead: 'قراءة الكل',
+        noData: 'لا توجد سجلات مطابقة حالياً',
+        accessDenied: 'غير مصرح لك بالوصول إلى هذه الوحدة وفقاً لصلاحيات دورك الوظيفي.',
+        requiresConfig: 'يتطلب إعداد API',
+        // Roles
+        role_admin: 'مدير المنصة',
+        role_ops: 'مدير العمليات',
+        role_finance: 'المدير المالي',
+        role_sales: 'مدير المبيعات',
+        role_docs: 'مسؤول التوثيق',
+        role_portal: 'بوابة العميل',
+        // Nav Groups
+        grp_exec: 'الإدارة والتجارة',
+        grp_ops: 'العمليات البحرية',
+        grp_fin: 'المالية والعمولات',
+        grp_gov: 'الحوكمة والتقارير',
+        // Nav Modules
+        nav_dashboard: 'لوحة التحكم التنفيذية',
+        nav_tracking: 'تتبع السفن الحي (AIS)',
+        nav_vessels: 'السفن والرحلات البحرية',
+        nav_merchants: 'التجار (Merchant 360°)',
+        nav_quotations: 'عروض الأسعار',
+        nav_bookings: 'إدارة الحجوزات',
+        nav_shipments: 'إدارة الشحنات (360°)',
+        nav_containers: 'إدارة الحاويات',
+        nav_commissions: 'العمولات الخاصة',
+        nav_vehicles: 'شحن الشاحنات والمركبات',
+        nav_finance: 'الإدارة المالية وكشف الحساب',
+        nav_approvals: 'محرك الموافقات',
+        nav_documents: 'مركز المستندات',
+        nav_tickets: 'خدمة العملاء والمطالبات',
+        nav_reports: 'التقارير والذكاء التجاري',
+        nav_audit: 'سجل التدقيق والأمان',
+        nav_settings: 'إعدادات النظام',
+        // Common Actions
+        add: 'إضافة جديد',
+        addVehicle: 'إضافة سيارة',
+        addBooking: 'إضافة حجز',
+        addContainer: 'إضافة حاوية',
+        requestQuoteUser: 'طلب عرض سعر (كمستخدم)',
+        replyWithPrice: 'الرد بالسعر',
+        edit: 'تعديل',
+        delete: 'حذف',
+        view: 'عرض التفاصيل',
+        save: 'حفظ',
+        cancel: 'إلغاء',
+        confirm: 'تأكيد',
+        close: 'إغلاق',
+        approve: 'اعتماد',
+        reject: 'رفض',
+        acceptOffer: 'قبول العرض',
+        rejectOffer: 'رفض العرض',
+        print: 'طباعة',
+        exportCsv: 'تصدير CSV',
+        trackLive: 'تتبع حي',
+        convertToBooking: 'تحويل إلى حجز',
+        convertToShipment: 'تحويل إلى شحنة',
+        convertToLoaded: 'تحويل إلى محمّل',
+        markDelivered: 'تم التسليم',
+        postInvoice: 'ترحيل (Post)',
+        creditNote: 'إشعار دائن / عكس',
+        allocatePayment: 'تخصيص دفعة',
+        // Tabs & Filters
+        all: 'الكل',
+        outboundContainers: 'الحاويات الصادرة',
+        inboundContainers: 'الحاويات الواردة',
+        commReceived: 'تم استلام العمولة',
+        commPending: 'معلق',
+        hazmatYes: 'مواد خطرة',
+        hazmatNo: 'بضاعة عادية',
+        reeferBadge: 'براد',
+        // Table Headers (Arabic)
+        th_vehicle: 'رقم السيارة / المركبة',
+        th_cargo: 'نوع البضاعة',
+        th_load: 'الحمولة',
+        th_driver: 'السائق والهاتف',
+        th_status: 'الحالة',
+        th_actions: 'الإجراءات',
+        th_bookingNo: 'رقم الحجز',
+        th_merchant: 'التاجر / العميل',
+        th_route: 'المسار (من ← إلى)',
+        th_containerType: 'نوع الحاوية / براد',
+        th_hazmat: 'مواد خطرة',
+        th_quoteNo: 'رقم العرض',
+        th_price: 'السعر / الإجمالي',
+        th_containerNo: 'رقم الحاوية',
+        th_seal: 'رقم الختم',
+        th_date: 'التاريخ',
+        th_direction: 'القسم',
+        th_commissionVal: 'قيمة العمولة',
+        th_commissionStatus: 'حالة العمولة',
+        th_vessel: 'اسم السفينة',
+        th_imo: 'IMO / MMSI',
+        th_flag: 'النوع / العلم',
+        th_shipmentNo: 'رقم الشحنة',
+        th_dates: 'المغادرة ← الوصول',
+        th_invoiceNo: 'رقم الفاتورة',
+        th_dueDate: 'تاريخ الاستحقاق',
+        th_paid: 'المدفوع',
+        th_receiptNo: 'رقم الإيصال',
+        th_amount: 'المبلغ',
+        th_allocated: 'المخصص / المتبقي',
+        // Statuses
+        st_ACTIVE: 'نشط',
+        st_DRAFT: 'مسودة',
+        st_PENDING_PRICING: 'بانتظار التسعير',
+        st_SENT: 'مُرسل للعميل',
+        st_ACCEPTED: 'مقبول',
+        st_REJECTED: 'مرفوض',
+        st_CONVERTED_TO_BOOKING: 'تم التحويل لحجز',
+        st_PENDING: 'قيد الانتظار',
+        st_UNDER_REVIEW: 'قيد المراجعة',
+        st_APPROVED: 'معتمد',
+        st_CONFIRMED: 'مؤكد',
+        st_CONVERTED_TO_SHIPMENT: 'تم التحويل لشحنة',
+        st_CANCELLED: 'ملغي',
+        st_BOOKED: 'محجوز',
+        st_CARGO_RECEIVED: 'تم استلام البضاعة',
+        st_LOADED: 'محمّل',
+        st_IN_TRANSIT: 'في العبور البحري',
+        st_ARRIVED: 'وصل الميناء',
+        st_DELIVERED: 'تم التسليم',
+        st_COMPLETED: 'مكتمل',
+        st_DELAYED: 'متأخر',
+        st_LOADING: 'قيد التحميل',
+        st_WAITING: 'منتظرة',
+        st_AVAILABLE: 'متاحة',
+        st_ASSIGNED: 'مخصصة',
+        st_RELEASED: 'مُفرج عنها',
+        st_POSTED: 'مرحّلة (Posted)',
+        st_PARTIALLY_PAID: 'مدفوعة جزئياً',
+        st_PAID: 'مدفوعة بالكامل',
+        st_REVERSED: 'معكوسة',
+        st_OPEN: 'مفتوح',
+        st_RESOLVED: 'تم الحل',
+        // Financial
+        postedRevenue: 'الإيرادات المرحّلة',
+        collectedPayments: 'المدفوعات المحصّلة',
+        outstandingReceivables: 'الذمم المدينة المستحقة',
+        internalCosts: 'التكاليف التشغيلية الداخلية',
+        netProfit: 'صافي الربح',
+        creditLimit: 'الحد الائتماني',
+        creditUtil: 'استخدام الائتمان',
+      },
+      en: {
+        brand: 'OCEAN PRO',
+        tagline: 'Smart Maritime Operations. Complete Logistics Control.',
+        langBtn: 'العربية',
+        searchPlaceholder: 'Global search: merchants, vessels, bookings, shipments, containers, vehicles...',
+        allBranches: 'All Branches',
+        notifications: 'Notifications',
+        markAllRead: 'Mark all read',
+        noData: 'No matching records found',
+        accessDenied: 'Access Denied: Your current workspace role does not have permission for this module.',
+        requiresConfig: 'Requires API Config',
+        // Roles
+        role_admin: 'Platform Admin',
+        role_ops: 'Operations Mgr',
+        role_finance: 'Finance Mgr',
+        role_sales: 'Sales Mgr',
+        role_docs: 'Docs Officer',
+        role_portal: 'Customer Portal',
+        // Nav Groups
+        grp_exec: 'Executive & Commercial',
+        grp_ops: 'Maritime Operations',
+        grp_fin: 'Finance & Commissions',
+        grp_gov: 'Governance & BI',
+        // Nav Modules
+        nav_dashboard: 'Executive Dashboard',
+        nav_tracking: 'Live Ship Tracking (AIS)',
+        nav_vessels: 'Vessels & Voyages',
+        nav_merchants: 'Merchants (360° CRM)',
+        nav_quotations: 'Quotations & Pricing',
+        nav_bookings: 'Bookings Management',
+        nav_shipments: 'Shipments (360°)',
+        nav_containers: 'Containers Management',
+        nav_commissions: 'Special Commissions',
+        nav_vehicles: 'Vehicles & Trucks',
+        nav_finance: 'Financial Management',
+        nav_approvals: 'Approvals Queue',
+        nav_documents: 'Documents Center',
+        nav_tickets: 'Support & Claims',
+        nav_reports: 'Reports & BI',
+        nav_audit: 'Audit & Security Logs',
+        nav_settings: 'System Settings',
+        // Common Actions
+        add: 'Add New',
+        addVehicle: 'Add Vehicle',
+        addBooking: 'Add Booking',
+        addContainer: 'Add Container',
+        requestQuoteUser: 'Request Quote (Customer)',
+        replyWithPrice: 'Reply with Price',
+        edit: 'Edit',
+        delete: 'Delete',
+        view: 'View Details',
+        save: 'Save',
+        cancel: 'Cancel',
+        confirm: 'Confirm',
+        close: 'Close',
+        approve: 'Approve',
+        reject: 'Reject',
+        acceptOffer: 'Accept Offer',
+        rejectOffer: 'Reject Offer',
+        print: 'Print',
+        exportCsv: 'Export CSV',
+        trackLive: 'Track Live',
+        convertToBooking: 'Convert to Booking',
+        convertToShipment: 'Convert to Shipment',
+        convertToLoaded: 'Convert to Loaded',
+        markDelivered: 'Mark Delivered',
+        postInvoice: 'Post Invoice',
+        creditNote: 'Credit Note / Reverse',
+        allocatePayment: 'Allocate Payment',
+        // Tabs & Filters
+        all: 'All',
+        outboundContainers: 'Export / Outbound',
+        inboundContainers: 'Import / Inbound',
+        commReceived: 'Commission Received',
+        commPending: 'Pending',
+        hazmatYes: 'Hazardous',
+        hazmatNo: 'Standard',
+        reeferBadge: 'Reefer',
+        // Table Headers (English)
+        th_vehicle: 'Vehicle Plate / Model',
+        th_cargo: 'Cargo Type',
+        th_load: 'Load Weight',
+        th_driver: 'Driver & Phone',
+        th_status: 'Status',
+        th_actions: 'Actions',
+        th_bookingNo: 'Booking #',
+        th_merchant: 'Merchant / Customer',
+        th_route: 'Route (Origin → Dest)',
+        th_containerType: 'Container / Reefer',
+        th_hazmat: 'Hazmat',
+        th_quoteNo: 'Quote #',
+        th_price: 'Price / Total',
+        th_containerNo: 'Container #',
+        th_seal: 'Seal #',
+        th_date: 'Date',
+        th_direction: 'Direction',
+        th_commissionVal: 'Commission',
+        th_commissionStatus: 'Commission Status',
+        th_vessel: 'Vessel Name',
+        th_imo: 'IMO / MMSI',
+        th_flag: 'Type / Flag',
+        th_shipmentNo: 'Shipment #',
+        th_dates: 'ETD → ETA',
+        th_invoiceNo: 'Invoice #',
+        th_dueDate: 'Due Date',
+        th_paid: 'Paid',
+        th_receiptNo: 'Receipt #',
+        th_amount: 'Amount',
+        th_allocated: 'Allocated / Unallocated',
+        // Statuses
+        st_ACTIVE: 'Active',
+        st_DRAFT: 'Draft',
+        st_PENDING_PRICING: 'Awaiting Pricing',
+        st_SENT: 'Sent to Customer',
+        st_ACCEPTED: 'Accepted',
+        st_REJECTED: 'Rejected',
+        st_CONVERTED_TO_BOOKING: 'Converted to Booking',
+        st_PENDING: 'Pending',
+        st_UNDER_REVIEW: 'Under Review',
+        st_APPROVED: 'Approved',
+        st_CONFIRMED: 'Confirmed',
+        st_CONVERTED_TO_SHIPMENT: 'Converted to Shipment',
+        st_CANCELLED: 'Cancelled',
+        st_BOOKED: 'Booked',
+        st_CARGO_RECEIVED: 'Cargo Received',
+        st_LOADED: 'Loaded',
+        st_IN_TRANSIT: 'In Transit',
+        st_ARRIVED: 'Arrived',
+        st_DELIVERED: 'Delivered',
+        st_COMPLETED: 'Completed',
+        st_DELAYED: 'Delayed',
+        st_LOADING: 'Loading',
+        st_WAITING: 'Waiting',
+        st_AVAILABLE: 'Available',
+        st_ASSIGNED: 'Assigned',
+        st_RELEASED: 'Released',
+        st_POSTED: 'Posted',
+        st_PARTIALLY_PAID: 'Partially Paid',
+        st_PAID: 'Paid',
+        st_REVERSED: 'Reversed',
+        st_OPEN: 'Open',
+        st_RESOLVED: 'Resolved',
+        // Financial
+        postedRevenue: 'Posted Revenue',
+        collectedPayments: 'Collected Payments',
+        outstandingReceivables: 'Outstanding Receivables',
+        internalCosts: 'Internal Costs',
+        netProfit: 'Net Profit',
+        creditLimit: 'Credit Limit',
+        creditUtil: 'Credit Utilization',
+      }
+    };
+
+    // =========================================================================
+    // 2. RBAC PERMISSION MATRIX
+    // =========================================================================
+    const ROLE_PERMISSIONS = {
+      admin: ['*'],
+      ops: ['dashboard', 'tracking', 'vessels', 'shipments', 'containers', 'commissions', 'vehicles', 'bookings', 'approvals', 'reports'],
+      finance: ['dashboard', 'merchants', 'commissions', 'finance', 'approvals', 'reports', 'audit'],
+      sales: ['dashboard', 'merchants', 'quotations', 'bookings', 'reports'],
+      docs: ['dashboard', 'shipments', 'containers', 'vehicles', 'documents'],
+      portal: ['portal'],
+    };
+    const canAccess = (role, mod) => {
+      const p = ROLE_PERMISSIONS[role] || [];
+      return p.includes('*') || p.includes(mod);
+    };
+
+    // =========================================================================
+    // 3. HELPERS & RICH INITIAL SEED DATA
+    // =========================================================================
+    const STORAGE_KEY = 'ocean_pro_erp_v4_luxury';
+    const todayStr = () => new Date().toISOString().split('T')[0];
+    const daysOffset = (d) => {
+      const dt = new Date();
+      dt.setDate(dt.getDate() + d);
+      return dt.toISOString().split('T')[0];
+    };
+    const daysBetween = (d1, d2 = todayStr()) => {
+      if (!d1) return 0;
+      return Math.max(0, Math.floor((new Date(d2) - new Date(d1)) / (1000 * 60 * 60 * 24)));
+    };
+    const genId = (p) => `${p}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    const fmtMoney = (val, cur = 'USD') => `${Number(val || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${cur}`;
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const BRANCHES = [
+      { id: 'br_lat', nameAr: 'ميناء اللاذقية', nameEn: 'Latakia Port' },
+      { id: 'br_tar', nameAr: 'ميناء طرطوس', nameEn: 'Tartus Port' },
+      { id: 'br_dxb', nameAr: 'مركز دبي اللوجستي', nameEn: 'Dubai Hub' },
+    ];
+
+    const PORTS = [
+      'ميناء اللاذقية (SYLTK)',
+      'ميناء طرطوس (SYTTS)',
+      'ميناء جبل علي (AEJEA)',
+      'ميناء الإسكندرية (EGALY)',
+      'ميناء مرسين (TRMER)',
+      'ميناء جدة (SAJED)',
+      'ميناء بيريوس (GRPIR)',
+    ];
+
+    const CONTAINER_TYPES = [
+      { value: 'حاوية 20 قدم عادية (20FT)', isReefer: false },
+      { value: 'حاوية 40 قدم عادية (40FT)', isReefer: false },
+      { value: 'حاوية 40 قدم مرتفعة (40HC)', isReefer: false },
+      { value: 'حاوية مفتوحة السقف (Open Top)', isReefer: false },
+      { value: 'براد 20 قدم (Reefer 20FT)', isReefer: true },
+      { value: 'براد 40 قدم (Reefer 40FT)', isReefer: true },
+    ];
+
+    function getSeedData() {
+      return {
+        settings: {
+          companyName: 'OCEAN PRO International Maritime Logistics',
+          phone: '+963 41 220 9900',
+          email: 'operations@oceanpro.io',
+          address: 'Latakia Port Free Zone, Building 4, Syria',
+          defaultCurrency: 'USD',
+        },
+        merchants: [
+          { id: 'm1', code: 'MRC-1001', commercialName: 'شركة الشام للتجارة البحرية', legalName: 'Al-Sham Maritime Trading LLC', country: 'Syria', branchId: 'br_lat', phone: '+963 933 112 233', email: 'ops@alsham-maritime.com', classification: 'VIP', paymentTerms: 'Net 30', creditLimit: 50000, currency: 'USD', status: 'ACTIVE', internalNotes: 'عميل استراتيجي - التزام ممتاز بالسداد', createdAt: daysOffset(-90) },
+          { id: 'm2', code: 'MRC-1002', commercialName: 'مجموعة المتوسط للاستيراد', legalName: 'Mediterranean Group Import FZE', country: 'UAE', branchId: 'br_dxb', phone: '+971 50 445 8899', email: 'logistics@medgroup.ae', classification: 'Corporate', paymentTerms: 'Net 15', creditLimit: 35000, currency: 'USD', status: 'ACTIVE', internalNotes: 'متابعة الفاتورة المتأخرة قبل تأكيد شحنات إضافية', createdAt: daysOffset(-65) },
+          { id: 'm3', code: 'MRC-1003', commercialName: 'شركة النور للصناعات المعدنية', legalName: 'Al-Noor Steel Industries Co.', country: 'Syria', branchId: 'br_tar', phone: '+963 944 556 123', email: 'import@alnoor-steel.com', classification: 'Standard', paymentTerms: 'Net 30', creditLimit: 40000, currency: 'EUR', status: 'ACTIVE', internalNotes: 'شحنات حديد وبضائع صب باليورو', createdAt: daysOffset(-45) },
+        ],
+        vessels: [
+          { id: 'vs1', name: 'MSC GULSUN', imo: '9839430', mmsi: '353136000', type: 'Container Ship', flag: 'Panama', capacityTeu: 23756, status: 'ACTIVE' },
+          { id: 'vs2', name: 'CMA CGM ANTOINE DE SAINT EXUPERY', imo: '9776418', mmsi: '228339600', type: 'Container Ship', flag: 'France', capacityTeu: 20776, status: 'ACTIVE' },
+          { id: 'vs3', name: 'EVER ACE', imo: '9893890', mmsi: '352986146', type: 'Ultra Large Container', flag: 'Panama', capacityTeu: 23992, status: 'ACTIVE' },
+          { id: 'vs4', name: 'MAERSK MC-KINNEY MOLLER', imo: '9619907', mmsi: '219018271', type: 'Container Ship', flag: 'Denmark', capacityTeu: 18270, status: 'ACTIVE' },
+        ],
+        voyages: [
+          { id: 'vy1', voyageNumber: 'VOY-2604-E', vesselId: 'vs1', branchId: 'br_lat', originPort: 'ميناء اللاذقية (SYLTK)', destinationPort: 'ميناء جبل علي (AEJEA)', etd: daysOffset(-5), atd: daysOffset(-5), eta: daysOffset(4), ata: '', status: 'IN_TRANSIT' },
+          { id: 'vy2', voyageNumber: 'VOY-2605-W', vesselId: 'vs2', branchId: 'br_dxb', originPort: 'ميناء جبل علي (AEJEA)', destinationPort: 'ميناء اللاذقية (SYLTK)', etd: daysOffset(2), atd: '', eta: daysOffset(12), ata: '', status: 'LOADING' },
+          { id: 'vy3', voyageNumber: 'VOY-2606-S', vesselId: 'vs3', branchId: 'br_tar', originPort: 'ميناء طرطوس (SYTTS)', destinationPort: 'ميناء بيريوس (GRPIR)', etd: daysOffset(-18), atd: daysOffset(-17), eta: daysOffset(-8), ata: daysOffset(-7), status: 'COMPLETED' },
+        ],
+        quotations: [
+          {
+            id: 'qt1', quoteNumber: 'QT-2026-301', merchantId: 'm1', branchId: 'br_lat',
+            originPort: 'ميناء اللاذقية (SYLTK)', destinationPort: 'ميناء جبل علي (AEJEA)',
+            cargoType: 'زيت زيتون ومواد غذائية', weight: 44, weightUnit: 'طن',
+            containerType: 'حاوية 40 قدم مرتفعة (40HC)', isReefer: false, reeferTemp: '',
+            hazmat: false, hazmatDetails: '', qty: 2, customerNotes: 'نرجو أفضل سعر شامل رسوم الميناء',
+            price: 4150, currency: 'USD', validUntil: daysOffset(14),
+            adminReply: 'السعر يشمل الشحن البحري وإصدار البوليصة ورسوم THC في ميناء التحميل.',
+            status: 'ACCEPTED', createdAt: daysOffset(-10)
+          },
+          {
+            id: 'qt2', quoteNumber: 'QT-2026-302', merchantId: 'm2', branchId: 'br_dxb',
+            originPort: 'ميناء جبل علي (AEJEA)', destinationPort: 'ميناء اللاذقية (SYLTK)',
+            cargoType: 'فواكه ولحوم مبردة', weight: 22, weightUnit: 'طن',
+            containerType: 'براد 40 قدم (Reefer 40FT)', isReefer: true, reeferTemp: '-18°C',
+            hazmat: false, hazmatDetails: '', qty: 1, customerNotes: 'مطلوب تبريد مستمر -18 درجة مئوية',
+            price: 3100, currency: 'USD', validUntil: daysOffset(10),
+            adminReply: 'تم تسعير براد 40 قدم مع مراقبة حرارة مستمرة طوال الرحلة.',
+            status: 'SENT', createdAt: daysOffset(-3)
+          },
+          {
+            id: 'qt3', quoteNumber: 'QT-2026-303', merchantId: 'm3', branchId: 'br_tar',
+            originPort: 'ميناء طرطوس (SYTTS)', destinationPort: 'ميناء الإسكندرية (EGALY)',
+            cargoType: 'مواد كيميائية صناعية', weight: 18, weightUnit: 'طن',
+            containerType: 'حاوية 20 قدم عادية (20FT)', isReefer: false, reeferTemp: '',
+            hazmat: true, hazmatDetails: 'IMO Class 3 - سوائل قابلة للاشتعال', qty: 1,
+            customerNotes: 'يرجى تزويدنا بالسعر وتوفر مساحة للمواد الخطرة على أقرب رحلة.',
+            price: null, currency: 'USD', validUntil: '', adminReply: '',
+            status: 'PENDING_PRICING', createdAt: todayStr()
+          },
+        ],
+        bookings: [
+          {
+            id: 'bk1', bookingNumber: 'BK-2026-801', merchantId: 'm1', branchId: 'br_lat',
+            originPort: 'ميناء اللاذقية (SYLTK)', destinationPort: 'ميناء جبل علي (AEJEA)',
+            cargoType: 'زيت زيتون ومواد غذائية', weight: 48, weightUnit: 'طن',
+            containerType: 'حاوية 40 قدم مرتفعة (40HC)', isReefer: false, reeferTemp: '',
+            hazmat: false, hazmatDetails: '', qty: 2, notes: 'تعبئة داخل الميناء',
+            status: 'CONVERTED_TO_SHIPMENT', createdAt: daysOffset(-9)
+          },
+          {
+            id: 'bk2', bookingNumber: 'BK-2026-802', merchantId: 'm2', branchId: 'br_dxb',
+            originPort: 'ميناء جبل علي (AEJEA)', destinationPort: 'ميناء اللاذقية (SYLTK)',
+            cargoType: 'أدوية ومستلزمات طبية', weight: 16, weightUnit: 'طن',
+            containerType: 'براد 20 قدم (Reefer 20FT)', isReefer: true, reeferTemp: '+4°C',
+            hazmat: false, hazmatDetails: '', qty: 1, notes: 'أولوية قصوى بالتخليص',
+            status: 'CONFIRMED', createdAt: daysOffset(-4)
+          },
+          {
+            id: 'bk3', bookingNumber: 'BK-2026-803', merchantId: 'm3', branchId: 'br_tar',
+            originPort: 'ميناء طرطوس (SYTTS)', destinationPort: 'ميناء مرسين (TRMER)',
+            cargoType: 'بطاريات صناعية وأحماض', weight: 20, weightUnit: 'طن',
+            containerType: 'حاوية 20 قدم عادية (20FT)', isReefer: false, reeferTemp: '',
+            hazmat: true, hazmatDetails: 'IMO Class 8 - مواد أكالة', qty: 1, notes: 'شهادة MSDS مرفقة',
+            status: 'PENDING', createdAt: todayStr()
+          },
+        ],
+        shipments: [
+          { id: 'sh1', shipmentNumber: 'SHP-2026-501', bookingId: 'bk1', merchantId: 'm1', branchId: 'br_lat', vesselId: 'vs1', voyageId: 'vy1', originPort: 'ميناء اللاذقية (SYLTK)', destinationPort: 'ميناء جبل علي (AEJEA)', cargoDesc: 'زيت زيتون ومواد غذائية', weight: 48, status: 'IN_TRANSIT', etd: daysOffset(-5), eta: daysOffset(4), milestones: [{ date: daysOffset(-8), event: 'تأكيد الحجز وإنشاء الشحنة' }, { date: daysOffset(-6), event: 'تحميل الحاويات على MSC GULSUN' }, { date: daysOffset(-5), event: 'مغادرة ميناء اللاذقية' }] },
+          { id: 'sh2', shipmentNumber: 'SHP-2026-502', bookingId: '', merchantId: 'm3', branchId: 'br_tar', vesselId: 'vs3', voyageId: 'vy3', originPort: 'ميناء طرطوس (SYTTS)', destinationPort: 'ميناء بيريوس (GRPIR)', cargoDesc: 'لفائف حديد صلب', weight: 120, status: 'DELIVERED', etd: daysOffset(-18), eta: daysOffset(-8), milestones: [{ date: daysOffset(-20), event: 'إنشاء الشحنة' }, { date: daysOffset(-17), event: 'مغادرة ميناء طرطوس' }, { date: daysOffset(-7), event: 'الوصول والتسليم في بيريوس' }] },
+          { id: 'sh3', shipmentNumber: 'SHP-2026-503', bookingId: 'bk2', merchantId: 'm2', branchId: 'br_dxb', vesselId: 'vs2', voyageId: 'vy2', originPort: 'ميناء جبل علي (AEJEA)', destinationPort: 'ميناء اللاذقية (SYLTK)', cargoDesc: 'أدوية ومستلزمات طبية مبردة', weight: 16, status: 'DELAYED', etd: daysOffset(-10), eta: daysOffset(-1), milestones: [{ date: daysOffset(-10), event: 'مغادرة جبل علي' }, { date: daysOffset(-1), event: 'تأخير بسبب ازدحام الميناء' }] },
+        ],
+        containers: [
+          { id: 'cn1', number: 'MSCU4829104', direction: 'EXPORT', type: 'حاوية 40 قدم مرتفعة (40HC)', isReefer: false, seal: 'SL-99201', date: daysOffset(-6), weight: 24, merchantId: 'm1', shipmentId: 'sh1', status: 'IN_TRANSIT', commissionAmount: 350, commissionCurrency: 'USD', commissionStatus: 'RECEIVED', notes: 'شحنة جبل علي' },
+          { id: 'cn2', number: 'MSCU4829119', direction: 'EXPORT', type: 'براد 40 قدم (Reefer 40FT)', isReefer: true, seal: 'SL-99202', date: daysOffset(-2), weight: 22, merchantId: 'm1', shipmentId: 'sh1', status: 'LOADED', commissionAmount: 450, commissionCurrency: 'USD', commissionStatus: 'PENDING', notes: 'براد مواد غذائية' },
+          { id: 'cn3', number: 'CMAU7720194', direction: 'EXPORT', type: 'حاوية 20 قدم عادية (20FT)', isReefer: false, seal: 'SL-11022', date: daysOffset(-15), weight: 20, merchantId: 'm3', shipmentId: 'sh2', status: 'RELEASED', commissionAmount: 280, commissionCurrency: 'EUR', commissionStatus: 'RECEIVED', notes: 'صادر ميناء طرطوس' },
+          { id: 'cn4', number: 'MAEU9910234', direction: 'IMPORT', type: 'براد 20 قدم (Reefer 20FT)', isReefer: true, seal: 'SL-44108', date: daysOffset(-3), weight: 16, merchantId: 'm2', shipmentId: 'sh3', status: 'IN_TRANSIT', commissionAmount: 0, commissionCurrency: 'USD', commissionStatus: 'PENDING', notes: 'وارد أدوية مبردة' },
+          { id: 'cn5', number: 'HLXU5501298', direction: 'IMPORT', type: 'حاوية 40 قدم عادية (40FT)', isReefer: false, seal: 'SL-77102', date: todayStr(), weight: 25, merchantId: 'm2', shipmentId: '', status: 'ARRIVED', commissionAmount: 0, commissionCurrency: 'USD', commissionStatus: 'PENDING', notes: 'وارد قطع غيار صناعية' },
+        ],
+        vehicles: [
+          { id: 'vh1', plate: 'دمشق 482190', model: 'Mercedes-Benz Actros 1845', cargoType: 'زيت زيتون ومواد غذائية', loadWeight: 24, loadUnit: 'طن', driver: 'أحمد العلي', driverPhone: '+963 933 441 209', merchantId: 'm1', vesselId: 'vs1', arrivalDate: daysOffset(-6), loadingDate: daysOffset(-5), status: 'LOADED', notes: 'تم التحميل بنجاح' },
+          { id: 'vh2', plate: 'اللاذقية 771204', model: 'Volvo FH16', cargoType: 'قطع غيار صناعية', loadWeight: 18, loadUnit: 'طن', driver: 'محمود حسن', driverPhone: '+963 944 812 550', merchantId: 'm2', vesselId: '', arrivalDate: todayStr(), loadingDate: '', status: 'WAITING', notes: 'وصلت اليوم' },
+          { id: 'vh3', plate: 'حلب 339102', model: 'DAF XF 480', cargoType: 'معدات كهربائية', loadWeight: 26, loadUnit: 'طن', driver: 'سامر درويش', driverPhone: '+963 955 301 774', merchantId: 'm2', vesselId: '', arrivalDate: daysOffset(-4), loadingDate: '', status: 'WAITING', notes: 'بانتظار دور التحميل' },
+          { id: 'vh4', plate: 'طرطوس 990415', model: 'Scania R500', cargoType: 'حديد بناء', loadWeight: 30, loadUnit: 'طن', driver: 'فهد العتيبي', driverPhone: '+963 932 667 891', merchantId: 'm3', vesselId: 'vs3', arrivalDate: daysOffset(-18), loadingDate: daysOffset(-16), status: 'DELIVERED', notes: 'تم التسليم بالكامل' },
+        ],
+        charges: [
+          { id: 'ch1', shipmentId: 'sh1', merchantId: 'm1', category: 'شحن بحري', type: 'BILLABLE', amount: 3700, currency: 'USD' },
+          { id: 'ch2', shipmentId: 'sh1', merchantId: 'm1', category: 'رسوم ميناء THC', type: 'BILLABLE', amount: 450, currency: 'USD' },
+          { id: 'ch3', shipmentId: 'sh1', merchantId: 'm1', category: 'تكلفة الخط الملاحي', type: 'INTERNAL_COST', amount: 2650, currency: 'USD' },
+          { id: 'ch4', shipmentId: 'sh2', merchantId: 'm3', category: 'شحن بضائع صب', type: 'BILLABLE', amount: 6200, currency: 'EUR' },
+          { id: 'ch5', shipmentId: 'sh2', merchantId: 'm3', category: 'تكلفة التفريغ', type: 'INTERNAL_COST', amount: 4100, currency: 'EUR' },
+          { id: 'ch6', shipmentId: 'sh3', merchantId: 'm2', category: 'أرضيات وتخزين', type: 'BILLABLE', amount: 1200, currency: 'USD' },
+        ],
+        invoices: [
+          { id: 'inv1', invoiceNumber: 'INV-2026-1001', type: 'INVOICE', merchantId: 'm1', shipmentId: 'sh1', branchId: 'br_lat', currency: 'USD', issueDate: daysOffset(-5), dueDate: daysOffset(25), totalAmount: 4150, paidAmount: 2500, status: 'PARTIALLY_PAID', notes: 'شحن بحري SHP-2026-501' },
+          { id: 'inv2', invoiceNumber: 'INV-2026-1002', type: 'INVOICE', merchantId: 'm3', shipmentId: 'sh2', branchId: 'br_tar', currency: 'EUR', issueDate: daysOffset(-15), dueDate: daysOffset(15), totalAmount: 6200, paidAmount: 6200, status: 'PAID', notes: 'شحن حديد SHP-2026-502' },
+          { id: 'inv3', invoiceNumber: 'INV-2026-1003', type: 'INVOICE', merchantId: 'm2', shipmentId: 'sh3', branchId: 'br_dxb', currency: 'USD', issueDate: daysOffset(-40), dueDate: daysOffset(-10), totalAmount: 1200, paidAmount: 0, status: 'POSTED', notes: 'أرضيات متأخرة' },
+          { id: 'inv4', invoiceNumber: 'INV-2026-1004', type: 'INVOICE', merchantId: 'm2', shipmentId: 'sh3', branchId: 'br_dxb', currency: 'USD', issueDate: todayStr(), dueDate: daysOffset(15), totalAmount: 850, paidAmount: 0, status: 'DRAFT', notes: 'رسوم فحص ومناولة' },
+        ],
+        payments: [
+          { id: 'pay1', refNumber: 'RCPT-2026-401', merchantId: 'm1', currency: 'USD', amount: 3000, allocatedAmount: 2500, date: daysOffset(-2), method: 'حوالة بنكية', status: 'POSTED', allocations: [{ invoiceId: 'inv1', invoiceNumber: 'INV-2026-1001', amount: 2500 }] },
+          { id: 'pay2', refNumber: 'RCPT-2026-402', merchantId: 'm3', currency: 'EUR', amount: 6200, allocatedAmount: 6200, date: daysOffset(-5), method: 'SWIFT Wire', status: 'POSTED', allocations: [{ invoiceId: 'inv2', invoiceNumber: 'INV-2026-1002', amount: 6200 }] },
+        ],
+        approvals: [
+          { id: 'apr1', type: 'BOOKING', entityId: 'bk3', entityRef: 'BK-2026-803', merchantId: 'm3', summary: 'اعتماد حجز مواد خطرة (IMO Class 8) إلى مرسين', status: 'PENDING', date: todayStr(), reason: '' },
+          { id: 'apr2', type: 'INVOICE', entityId: 'inv4', entityRef: 'INV-2026-1004', merchantId: 'm2', summary: 'اعتماد وترحيل فاتورة رسوم فحص 850 USD', status: 'PENDING', date: todayStr(), reason: '' },
+        ],
+        documents: [
+          { id: 'doc1', docNumber: 'BL-2026-501', type: 'بوليصة شحن (Bill of Lading)', merchantId: 'm1', shipmentId: 'sh1', version: 'v1.0', date: daysOffset(-5), customerVisible: true },
+          { id: 'doc2', docNumber: 'PL-2026-501', type: 'قائمة تعبئة (Packing List)', merchantId: 'm1', shipmentId: 'sh1', version: 'v1.0', date: daysOffset(-6), customerVisible: true },
+          { id: 'doc3', docNumber: 'INS-2026-503', type: 'تقرير فحص (Inspection)', merchantId: 'm2', shipmentId: 'sh3', version: 'v1.0', date: daysOffset(-1), customerVisible: false },
+        ],
+        tickets: [
+          { id: 'tk1', caseId: 'CS-2026-011', merchantId: 'm2', shipmentId: 'sh3', category: 'استفسار تأخير', priority: 'HIGH', status: 'OPEN', date: daysOffset(-1), replies: [{ sender: 'العميل', text: 'نرجو إفادتنا بموعد التفريغ المحدث للشحنة SHP-2026-503.' }, { sender: 'الدعم', text: 'جاري المتابعة مع إدارة الميناء، متوقع التفريغ خلال 48 ساعة.' }] },
+        ],
+        notifications: [
+          { id: 'nt1', title: 'طلب عرض سعر جديد QT-2026-303', msg: 'شركة النور بانتظار الرد بالسعر (مواد خطرة)', mod: 'quotations', date: todayStr(), read: false },
+          { id: 'nt2', title: 'عمولة حاوية صادرة معلّقة', msg: 'الحاوية MSCU4829119 (براد 40 قدم) — 450 USD', mod: 'commissions', date: todayStr(), read: false },
+          { id: 'nt3', title: 'حجز مواد خطرة BK-2026-803', msg: 'بانتظار الاعتماد في محرك الموافقات', mod: 'approvals', date: todayStr(), read: false },
+        ],
+        auditLogs: [
+          { id: 'au1', user: 'مدير المنصة', action: 'SYSTEM_INIT', mod: 'settings', ref: 'OCEAN-PRO', time: daysOffset(-1) + ' 09:00', details: 'تهيئة منصة OCEAN PRO Enterprise ERP' },
+          { id: 'au2', user: 'المدير المالي', action: 'INVOICE_POSTED', mod: 'finance', ref: 'INV-2026-1001', time: daysOffset(-5) + ' 14:20', details: 'ترحيل نهائي للفاتورة 4,150.00 USD' },
+        ]
+      };
+    }
+
+    let DB = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const seed = getSeedData();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(seed)); } catch (e) {}
+      return seed;
+    })();
+
+    function saveDB() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); } catch (e) {}
+    }
+
+    const UI = {
+      lang: 'ar',
+      role: 'admin',
+      branch: 'ALL',
+      mod: 'dashboard',
+      portalMerchantId: 'm1',
+      portalTab: 'overview',
+      sidebarCollapsed: false,
+      mobileMenu: false,
+      search: '',
+      showNotif: false,
+      vehicleTab: 'ALL',
+      containerTab: 'EXPORT',
+      commissionFilter: 'ALL',
+      commissionSearch: '',
+      financeTab: 'invoices',
+      ledgerMerchantId: 'm1',
+      ledgerCurrency: 'USD',
+      trackMode: 'vessel',
+      trackVesselId: 'vs1',
+      trackCustomQuery: '',
+      trackPort: { name: 'Latakia Port (SYLTK)', lat: 35.5177, lon: 35.7720, zoom: 12 },
+    };
+
+    let activeCharts = [];
+    function destroyCharts() {
+      activeCharts.forEach(c => { try { c.destroy(); } catch (e) {} });
+      activeCharts = [];
+    }
+
+    const t = (k) => (T[UI.lang] && T[UI.lang][k]) || k;
+    const isAr = () => UI.lang === 'ar';
+    const byBranch = (arr) => UI.branch === 'ALL' ? arr : arr.filter(x => !x.branchId || x.branchId === UI.branch);
+
+    function logAudit(action, mod, ref, details) {
+      DB.auditLogs.unshift({ id: genId('au'), user: t('role_' + UI.role), action, mod, ref, time: new Date().toLocaleString(), details });
+      saveDB();
+    }
+    function pushNotif(title, msg, mod) {
+      DB.notifications.unshift({ id: genId('nt'), title, msg, mod, date: todayStr(), read: false });
+      saveDB();
+    }
+    function showToast(msg, type = 'success') {
+      const root = document.getElementById('toast-root');
+      const el = document.createElement('div');
+      const color = type === 'error' ? 'bg-rose-700 border-rose-400/40' : 'bg-[#0A192F] border-[#D4AF37]/50';
+      el.className = `${color} text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2 border`;
+      el.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle'}" class="w-4 h-4 ${type === 'error' ? 'text-rose-200' : 'text-[#F3D578]'}"></i><span>${esc(msg)}</span>`;
+      root.appendChild(el);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function openModal(title, bodyHtml, maxWidth = 'max-w-2xl') {
+      const root = document.getElementById('modal-root');
+      root.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto no-print';
+      root.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-2xl border border-[#D4AF37]/40 w-full ${maxWidth} my-4 overflow-hidden">
+          <div class="flex items-center justify-between px-5 py-3.5 bg-[#0A192F] text-white border-b border-[#D4AF37]/30">
+            <h3 class="text-sm font-extrabold flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#F3D578]"></span> ${title}</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="p-4 sm:p-5 max-h-[82vh] overflow-y-auto">${bodyHtml}</div>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.classList.remove('flex');
+      root.innerHTML = '';
+    }
+
+    function exportCSV(rows, filename) {
+      if (!rows || !rows.length) { showToast(t('noData'), 'error'); return; }
+      const headers = Object.keys(rows[0]);
+      const csv = [headers.join(','), ...rows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${filename}_${todayStr()}.csv`; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function statusBadge(st) {
+      const map = {
+        ACTIVE: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        APPROVED: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        ACCEPTED: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        CONFIRMED: 'bg-teal-50 text-teal-700 border-teal-200',
+        PAID: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        DELIVERED: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        COMPLETED: 'bg-slate-100 text-slate-700 border-slate-300',
+        CONVERTED_TO_BOOKING: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        CONVERTED_TO_SHIPMENT: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        POSTED: 'bg-blue-50 text-blue-700 border-blue-200',
+        PARTIALLY_PAID: 'bg-amber-50 text-amber-700 border-amber-200',
+        PENDING_PRICING: 'bg-amber-50 text-amber-800 border-amber-300',
+        IN_TRANSIT: 'bg-sky-50 text-sky-700 border-sky-200',
+        LOADED: 'bg-teal-50 text-teal-700 border-teal-200',
+        LOADING: 'bg-blue-50 text-blue-700 border-blue-200',
+        PENDING: 'bg-amber-50 text-amber-700 border-amber-200',
+        WAITING: 'bg-amber-50 text-amber-700 border-amber-200',
+        DRAFT: 'bg-slate-100 text-slate-600 border-slate-200',
+        SENT: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        DELAYED: 'bg-rose-50 text-rose-700 border-rose-200',
+        REJECTED: 'bg-rose-50 text-rose-700 border-rose-200',
+        REVERSED: 'bg-rose-50 text-rose-700 border-rose-200',
+        OPEN: 'bg-amber-50 text-amber-700 border-amber-200',
+        RESOLVED: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        AVAILABLE: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        ASSIGNED: 'bg-blue-50 text-blue-700 border-blue-200',
+        ARRIVED: 'bg-teal-50 text-teal-700 border-teal-200',
+        RELEASED: 'bg-slate-100 text-slate-600 border-slate-200',
+      };
+      const cls = map[st] || 'bg-slate-100 text-slate-700 border-slate-200';
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold border whitespace-nowrap ${cls}">${esc(t('st_' + st) || st)}</span>`;
+    }
+
+    // =========================================================================
+    // 4. MASTER RENDER ENGINE
+    // =========================================================================
+    function render() {
+      destroyCharts();
+      document.documentElement.dir = isAr() ? 'rtl' : 'ltr';
+      document.documentElement.lang = UI.lang;
+
+      const app = document.getElementById('app');
+      if (UI.role === 'portal') {
+        app.innerHTML = renderCustomerPortal();
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      const pendingApr = DB.approvals.filter(a => a.status === 'PENDING').length;
+      const pendingQuotes = DB.quotations.filter(q => q.status === 'PENDING_PRICING').length;
+      const pendingComms = DB.containers.filter(c => c.direction === 'EXPORT' && c.commissionStatus === 'PENDING').length;
+      const unreadNotifs = DB.notifications.filter(n => !n.read).length;
+
+      const navGroups = [
+        {
+          title: t('grp_exec'),
+          items: [
+            { id: 'dashboard', icon: 'layout-dashboard', label: t('nav_dashboard') },
+            { id: 'merchants', icon: 'briefcase', label: t('nav_merchants') },
+            { id: 'quotations', icon: 'calculator', label: t('nav_quotations'), badge: pendingQuotes },
+            { id: 'bookings', icon: 'file-text', label: t('nav_bookings') },
+          ]
+        },
+        {
+          title: t('grp_ops'),
+          items: [
+            { id: 'tracking', icon: 'radar', label: t('nav_tracking') },
+            { id: 'vessels', icon: 'ship', label: t('nav_vessels') },
+            { id: 'shipments', icon: 'compass', label: t('nav_shipments') },
+            { id: 'containers', icon: 'package', label: t('nav_containers') },
+            { id: 'vehicles', icon: 'truck', label: t('nav_vehicles') },
+            { id: 'documents', icon: 'file-check', label: t('nav_documents') },
+          ]
+        },
+        {
+          title: t('grp_fin'),
+          items: [
+            { id: 'commissions', icon: 'coins', label: t('nav_commissions'), badge: pendingComms, gold: true },
+            { id: 'finance', icon: 'receipt', label: t('nav_finance') },
+          ]
+        },
+        {
+          title: t('grp_gov'),
+          items: [
+            { id: 'approvals', icon: 'shield-check', label: t('nav_approvals'), badge: pendingApr },
+            { id: 'tickets', icon: 'headphones', label: t('nav_tickets') },
+            { id: 'reports', icon: 'bar-chart-3', label: t('nav_reports') },
+            { id: 'audit', icon: 'activity', label: t('nav_audit') },
+            { id: 'settings', icon: 'settings', label: t('nav_settings') },
+          ]
+        }
+      ];
+
+      const sidebarHtml = navGroups.map(g => {
+        const vis = g.items.filter(it => canAccess(UI.role, it.id));
+        if (!vis.length) return '';
+        return `
+          <div class="mb-3">
+            ${!UI.sidebarCollapsed ? `<div class="px-2.5 mb-1 text-[10px] font-bold uppercase tracking-wider text-[#F3D578]/70">${esc(g.title)}</div>` : ''}
+            <div class="space-y-0.5">
+              ${vis.map(it => {
+                const act = UI.mod === it.id;
+                const activeCls = act
+                  ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white shadow-md border border-[#F3D578]/40'
+                  : 'text-slate-300 hover:bg-white/10 hover:text-white border border-transparent';
+                return `
+                  <button onclick="navigate('${it.id}')" title="${esc(it.label)}" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition ${activeCls}">
+                    <div class="flex items-center gap-2.5 truncate">
+                      <i data-lucide="${it.icon}" class="w-4 h-4 shrink-0 ${act ? 'text-[#F3D578]' : (it.gold ? 'text-[#F3D578]' : 'text-slate-400')}"></i>
+                      ${!UI.sidebarCollapsed ? `<span class="truncate">${esc(it.label)}</span>` : ''}
+                    </div>
+                    ${!UI.sidebarCollapsed && it.badge > 0 ? `<span class="px-1.5 py-0.5 rounded-full ${it.gold ? 'bg-[#D4AF37] text-[#081424]' : 'bg-rose-500 text-white'} text-[10px] font-extrabold">${it.badge}</span>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      let mainHtml = '';
+      if (!canAccess(UI.role, UI.mod)) {
+        mainHtml = `
+          <div class="erp-card rounded-2xl p-10 text-center max-w-lg mx-auto mt-12">
+            <i data-lucide="lock" class="w-10 h-10 text-rose-500 mx-auto mb-3"></i>
+            <h3 class="text-base font-extrabold text-[#0A192F] mb-1">Access Denied</h3>
+            <p class="text-xs text-slate-600">${esc(t('accessDenied'))}</p>
+          </div>
+        `;
+      } else {
+        switch (UI.mod) {
+          case 'dashboard': mainHtml = renderDashboard(); break;
+          case 'tracking': mainHtml = renderLiveTracking(); break;
+          case 'vessels': mainHtml = renderVessels(); break;
+          case 'merchants': mainHtml = renderMerchants(); break;
+          case 'quotations': mainHtml = renderQuotations(); break;
+          case 'bookings': mainHtml = renderBookings(); break;
+          case 'shipments': mainHtml = renderShipments(); break;
+          case 'containers': mainHtml = renderContainers(); break;
+          case 'commissions': mainHtml = renderCommissions(); break;
+          case 'vehicles': mainHtml = renderVehicles(); break;
+          case 'finance': mainHtml = renderFinance(); break;
+          case 'approvals': mainHtml = renderApprovals(); break;
+          case 'documents': mainHtml = renderDocuments(); break;
+          case 'tickets': mainHtml = renderTickets(); break;
+          case 'reports': mainHtml = renderReports(); break;
+          case 'audit': mainHtml = renderAudit(); break;
+          case 'settings': mainHtml = renderSettings(); break;
+        }
+      }
+
+      app.innerHTML = `
+        <div class="min-h-screen flex w-full">
+          ${UI.mobileMenu ? `<div onclick="UI.mobileMenu=false;render()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-40 lg:hidden no-print"></div>` : ''}
+
+          <!-- Glass Navy & Gold Sidebar -->
+          <aside class="fixed lg:sticky top-0 h-screen z-40 glass-sidebar text-slate-200 flex flex-col transition-all duration-200 no-print
+            ${UI.sidebarCollapsed ? 'w-16' : 'w-64'}
+            ${UI.mobileMenu ? 'translate-x-0' : (isAr() ? 'translate-x-full lg:translate-x-0' : '-translate-x-full lg:translate-x-0')}">
+            <div class="h-14 px-3.5 flex items-center justify-between border-b border-[#D4AF37]/20 shrink-0">
+              <div class="flex items-center gap-2.5 overflow-hidden">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#D4AF37] to-[#9A7716] flex items-center justify-center shrink-0 shadow">
+                  <i data-lucide="anchor" class="w-4 h-4 text-[#081424]"></i>
+                </div>
+                ${!UI.sidebarCollapsed ? `<div class="truncate"><div class="font-extrabold text-white text-sm tracking-wide">${esc(t('brand'))}</div><div class="text-[10px] text-[#F3D578] font-bold tracking-wider">OCEAN PRO ERP</div></div>` : ''}
+              </div>
+              <button onclick="UI.sidebarCollapsed=!UI.sidebarCollapsed;render()" class="hidden lg:flex p-1 rounded hover:bg-white/10 text-slate-400">
+                <i data-lucide="${UI.sidebarCollapsed ? 'panel-left-open' : 'panel-left-close'}" class="w-4 h-4"></i>
+              </button>
+              <button onclick="UI.mobileMenu=false;render()" class="lg:hidden p-1.5 text-slate-300"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-3 px-2.5">${sidebarHtml}</nav>
+            ${!UI.sidebarCollapsed ? `
+              <div class="p-2.5 border-t border-[#D4AF37]/20 bg-black/25 text-[11px] flex items-center justify-between text-slate-300">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> ${isAr()?'حفظ تلقائي مفعّل':'Auto-Save Active'}</span>
+                <i data-lucide="database" class="w-3.5 h-3.5 text-[#F3D578]"></i>
+              </div>
+            ` : ''}
+          </aside>
+
+          <!-- Main Content Column -->
+          <div class="flex-1 flex flex-col min-w-0">
+            <!-- Frosted Navy Top Header (Mobile-Optimized Single Row) -->
+            <header class="h-14 glass-header text-white sticky top-0 z-30 px-3 sm:px-5 flex items-center justify-between gap-2 no-print">
+              <div class="flex items-center gap-2 flex-1 min-w-0 max-w-2xl">
+                <button onclick="UI.mobileMenu=true;render()" class="lg:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 shrink-0"><i data-lucide="menu" class="w-4 h-4"></i></button>
+
+                <!-- Branch Selector (Desktop) -->
+                <div class="hidden xl:flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-lg px-2.5 py-1.5 shrink-0">
+                  <i data-lucide="building-2" class="w-3.5 h-3.5 text-[#F3D578]"></i>
+                  <select onchange="UI.branch=this.value;render()" class="bg-transparent text-xs font-bold text-white focus:outline-none">
+                    <option value="ALL" class="text-slate-900" ${UI.branch==='ALL'?'selected':''}>${esc(t('allBranches'))}</option>
+                    ${BRANCHES.map(b => `<option value="${b.id}" class="text-slate-900" ${UI.branch===b.id?'selected':''}>${esc(isAr()?b.nameAr:b.nameEn)}</option>`).join('')}
+                  </select>
+                </div>
+
+                <!-- Global Search -->
+                <div class="relative flex-1 min-w-0">
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute top-1/2 -translate-y-1/2 start-2.5"></i>
+                  <input value="${esc(UI.search)}" oninput="UI.search=this.value;updateSearchDropdown()" placeholder="${esc(t('searchPlaceholder'))}" class="w-full bg-white/10 border border-white/15 rounded-lg py-1.5 ps-8 pe-3 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#F3D578]/70 focus:bg-white/15" />
+                  <div id="global-search-results" class="hidden absolute top-full mt-1.5 start-0 end-0 bg-white text-slate-900 rounded-xl shadow-2xl border border-slate-200 overflow-hidden z-50"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Role Switcher -->
+                <div class="flex items-center gap-1 bg-white/10 border border-[#D4AF37]/40 rounded-lg px-2 py-1.5">
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#F3D578] shrink-0 hidden sm:block"></i>
+                  <select onchange="switchRole(this.value)" class="bg-transparent text-[11px] sm:text-xs font-bold text-white focus:outline-none max-w-[105px] sm:max-w-none">
+                    ${['admin','ops','finance','sales','docs','portal'].map(r => `<option value="${r}" class="text-slate-900" ${UI.role===r?'selected':''}>${esc(t('role_'+r))}</option>`).join('')}
+                  </select>
+                </div>
+
+                <!-- Notifications -->
+                <div class="relative">
+                  <button onclick="UI.showNotif=!UI.showNotif;render()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 relative">
+                    <i data-lucide="bell" class="w-4 h-4 text-white"></i>
+                    ${unreadNotifs > 0 ? `<span class="absolute -top-1 -end-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">${unreadNotifs}</span>` : ''}
+                  </button>
+                  ${UI.showNotif ? `
+                    <div class="absolute end-0 mt-2 w-72 sm:w-80 bg-white text-slate-900 rounded-xl shadow-2xl border border-slate-200 overflow-hidden z-50">
+                      <div class="px-3.5 py-2.5 bg-slate-50 border-b flex items-center justify-between text-xs font-bold">
+                        <span>${esc(t('notifications'))}</span>
+                        <button onclick="markAllNotifsRead()" class="text-[#2563EB] hover:underline text-[11px]">${esc(t('markAllRead'))}</button>
+                      </div>
+                      <div class="max-h-72 overflow-y-auto divide-y">
+                        ${DB.notifications.slice(0, 6).map(n => `
+                          <button onclick="openNotif('${n.id}','${n.mod}')" class="w-full p-3 text-start hover:bg-slate-50 ${!n.read ? 'bg-blue-50/40' : ''}">
+                            <div class="text-xs font-bold">${esc(n.title)}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">${esc(n.msg)}</div>
+                          </button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Language Toggle -->
+                <button onclick="UI.lang=UI.lang==='ar'?'en':'ar';render()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold flex items-center gap-1">
+                  <i data-lucide="globe" class="w-3.5 h-3.5 text-[#F3D578]"></i> <span class="hidden sm:inline">${esc(t('langBtn'))}</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Active Module Content -->
+            <main class="flex-1 p-3 sm:p-5 max-w-[1600px] w-full mx-auto">${mainHtml}</main>
+          </div>
+        </div>
+      `;
+
+      if (window.lucide) lucide.createIcons();
+      if (UI.mod === 'dashboard' && canAccess(UI.role, 'dashboard')) initDashboardCharts();
+    }
+
+    function navigate(mod) { UI.mod = mod; UI.mobileMenu = false; UI.showNotif = false; render(); }
+    function switchRole(r) { UI.role = r; logAudit('ROLE_SWITCH', 'security', r, `Switched role to ${r}`); if (r !== 'portal' && !canAccess(r, UI.mod)) UI.mod = 'dashboard'; render(); }
+    function markAllNotifsRead() { DB.notifications.forEach(n => n.read = true); saveDB(); UI.showNotif = false; render(); }
+    function openNotif(id, mod) { const n = DB.notifications.find(x => x.id === id); if (n) n.read = true; saveDB(); UI.showNotif = false; if (canAccess(UI.role, mod)) UI.mod = mod; render(); }
+
+    function updateSearchDropdown() {
+      const box = document.getElementById('global-search-results');
+      if (!box) return;
+      const q = UI.search.trim().toLowerCase();
+      if (!q) { box.classList.add('hidden'); return; }
+      const res = [];
+      if (canAccess(UI.role, 'merchants')) DB.merchants.filter(m => m.commercialName.toLowerCase().includes(q) || m.legalName.toLowerCase().includes(q)).forEach(m => res.push({ mod: 'merchants', title: m.commercialName, sub: m.code, tag: t('nav_merchants') }));
+      if (canAccess(UI.role, 'vessels')) DB.vessels.filter(v => v.name.toLowerCase().includes(q) || v.imo.includes(q)).forEach(v => res.push({ mod: 'tracking', title: v.name, sub: 'IMO ' + v.imo, tag: t('nav_tracking') }));
+      if (canAccess(UI.role, 'containers')) DB.containers.filter(c => c.number.toLowerCase().includes(q)).forEach(c => res.push({ mod: 'containers', title: c.number, sub: c.type, tag: t('nav_containers') }));
+      if (canAccess(UI.role, 'vehicles')) DB.vehicles.filter(v => v.plate.toLowerCase().includes(q) || v.driver.toLowerCase().includes(q)).forEach(v => res.push({ mod: 'vehicles', title: v.plate, sub: v.driver, tag: t('nav_vehicles') }));
+      if (canAccess(UI.role, 'bookings')) DB.bookings.filter(b => b.bookingNumber.toLowerCase().includes(q)).forEach(b => res.push({ mod: 'bookings', title: b.bookingNumber, sub: b.cargoType, tag: t('nav_bookings') }));
+      box.innerHTML = res.length
+        ? res.slice(0, 7).map(r => `<button onclick="UI.search='';navigate('${r.mod}')" class="w-full px-3.5 py-2 text-start hover:bg-slate-50 flex items-center justify-between border-b last:border-0"><div><div class="text-xs font-bold">${esc(r.title)}</div><div class="text-[11px] text-slate-500">${esc(r.sub)}</div></div><span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-[#2563EB]">${esc(r.tag)}</span></button>`).join('')
+        : `<div class="p-3 text-xs text-slate-500 text-center">${esc(t('noData'))}</div>`;
+      box.classList.remove('hidden');
+    }
+
+    function kpiCard(label, val, icon, accent, onclick) {
+      const colors = { navy: 'bg-[#0A192F] text-[#F3D578]', blue: 'bg-blue-50 text-[#2563EB]', teal: 'bg-teal-50 text-[#0D9488]', amber: 'bg-amber-50 text-amber-700', rose: 'bg-rose-50 text-rose-700', gold: 'bg-amber-50 text-[#B59024]' };
+      return `
+        <button onclick="${onclick}" class="text-start erp-card rounded-xl p-3.5 hover:border-[#D4AF37] transition flex items-start justify-between gap-2 w-full">
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold text-slate-500 truncate">${esc(label)}</div>
+            <div class="text-lg font-extrabold text-[#0A192F] mt-0.5 truncate">${esc(val)}</div>
+          </div>
+          <div class="p-2 rounded-lg shrink-0 ${colors[accent] || colors.navy}"><i data-lucide="${icon}" class="w-4 h-4"></i></div>
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // 5. MODULE: EXECUTIVE DASHBOARD
+    // =========================================================================
+    function calcCurrencyMetrics(cur) {
+      const invs = byBranch(DB.invoices).filter(i => ['POSTED', 'PARTIALLY_PAID', 'PAID'].includes(i.status) && i.currency === cur);
+      const rev = invs.reduce((a, i) => a + Number(i.totalAmount || 0), 0);
+      const col = DB.payments.filter(p => p.status === 'POSTED' && p.currency === cur).reduce((a, p) => a + Number(p.amount || 0), 0);
+      const out = invs.filter(i => i.type === 'INVOICE').reduce((a, i) => a + Math.max(0, Number(i.totalAmount) - Number(i.paidAmount || 0)), 0);
+      return { rev, col, out };
+    }
+
+    function renderDashboard() {
+      const usd = calcCurrencyMetrics('USD');
+      const eur = calcCurrencyMetrics('EUR');
+      const exportConts = DB.containers.filter(c => c.direction === 'EXPORT');
+      const importConts = DB.containers.filter(c => c.direction === 'IMPORT');
+      const pendingComms = exportConts.filter(c => c.commissionStatus === 'PENDING').length;
+      const pendingQuotes = DB.quotations.filter(q => q.status === 'PENDING_PRICING').length;
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold text-white">${esc(t('nav_dashboard'))}</h1>
+              <p class="text-xs text-[#F3D578]/85">${esc(t('tagline'))}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="navigate('tracking')" class="px-3 py-1.5 rounded-lg bg-[#0D9488] hover:bg-teal-600 text-white text-xs font-bold flex items-center gap-1.5 shadow"><i data-lucide="radar" class="w-4 h-4"></i> ${esc(t('nav_tracking'))}</button>
+              <button onclick="navigate('commissions')" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#B59024] text-[#081424] text-xs font-extrabold flex items-center gap-1.5 shadow"><i data-lucide="coins" class="w-4 h-4"></i> ${esc(t('nav_commissions'))}</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-6 gap-3">
+            ${kpiCard(isAr()?'الحاويات الصادرة':'Export Containers', exportConts.length, 'arrow-up-right', 'navy', "UI.containerTab='EXPORT';navigate('containers')")}
+            ${kpiCard(isAr()?'الحاويات الواردة':'Import Containers', importConts.length, 'arrow-down-left', 'teal', "UI.containerTab='IMPORT';navigate('containers')")}
+            ${kpiCard(isAr()?'عمولات معلّقة':'Pending Commissions', pendingComms, 'coins', 'gold', "navigate('commissions')")}
+            ${kpiCard(isAr()?'عروض بانتظار التسعير':'Awaiting Pricing', pendingQuotes, 'calculator', 'amber', "navigate('quotations')")}
+            ${kpiCard(isAr()?'المركبات (منتظرة/محمّلة)':'Vehicles (W/L)', `${DB.vehicles.filter(v=>v.status==='WAITING').length} / ${DB.vehicles.filter(v=>v.status==='LOADED').length}`, 'truck', 'blue', "navigate('vehicles')")}
+            ${kpiCard(isAr()?'السفن النشطة':'Active Vessels', DB.vessels.length, 'ship', 'navy', "navigate('vessels')")}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="erp-card rounded-xl p-4">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xs font-extrabold text-[#0A192F]">${isAr()?'الملخص المالي — الدولار الأمريكي (USD)':'Financial Summary — USD'}</h3>
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-[#2563EB] text-[10px] font-bold">USD</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5 text-xs">
+                <div class="p-2.5 bg-slate-50 rounded-lg border"><div class="text-[10px] text-slate-500">${esc(t('postedRevenue'))}</div><div class="font-extrabold text-[#0A192F] mt-0.5">${fmtMoney(usd.rev, 'USD')}</div></div>
+                <div class="p-2.5 bg-emerald-50 rounded-lg border border-emerald-200"><div class="text-[10px] text-emerald-700">${esc(t('collectedPayments'))}</div><div class="font-extrabold text-emerald-700 mt-0.5">${fmtMoney(usd.col, 'USD')}</div></div>
+                <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200"><div class="text-[10px] text-amber-700">${esc(t('outstandingReceivables'))}</div><div class="font-extrabold text-amber-700 mt-0.5">${fmtMoney(usd.out, 'USD')}</div></div>
+              </div>
+            </div>
+            <div class="erp-card rounded-xl p-4">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xs font-extrabold text-[#0A192F]">${isAr()?'الملخص المالي — اليورو (EUR)':'Financial Summary — EUR'}</h3>
+                <span class="px-2 py-0.5 rounded bg-teal-50 text-[#0D9488] text-[10px] font-bold">EUR</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5 text-xs">
+                <div class="p-2.5 bg-slate-50 rounded-lg border"><div class="text-[10px] text-slate-500">${esc(t('postedRevenue'))}</div><div class="font-extrabold text-[#0A192F] mt-0.5">${fmtMoney(eur.rev, 'EUR')}</div></div>
+                <div class="p-2.5 bg-emerald-50 rounded-lg border border-emerald-200"><div class="text-[10px] text-emerald-700">${esc(t('collectedPayments'))}</div><div class="font-extrabold text-emerald-700 mt-0.5">${fmtMoney(eur.col, 'EUR')}</div></div>
+                <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200"><div class="text-[10px] text-amber-700">${esc(t('outstandingReceivables'))}</div><div class="font-extrabold text-amber-700 mt-0.5">${fmtMoney(eur.out, 'EUR')}</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="erp-card p-4 rounded-xl">
+              <h3 class="text-xs font-bold text-[#0A192F] mb-3">${isAr()?'الحاويات الصادرة مقابل الواردة':'Export vs Import Containers'}</h3>
+              <div class="h-52"><canvas id="chart-cont"></canvas></div>
+            </div>
+            <div class="erp-card p-4 rounded-xl">
+              <h3 class="text-xs font-bold text-[#0A192F] mb-3">${isAr()?'المركبات حسب الحالة':'Vehicles by Status'}</h3>
+              <div class="h-52"><canvas id="chart-veh"></canvas></div>
+            </div>
+            <div class="erp-card p-4 rounded-xl">
+              <h3 class="text-xs font-bold text-[#0A192F] mb-3">${isAr()?'حالة العمولات الخاصة':'Special Commissions Status'}</h3>
+              <div class="h-52"><canvas id="chart-comm"></canvas></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initDashboardCharts() {
+      if (typeof Chart === 'undefined') return;
+      const c1 = document.getElementById('chart-cont');
+      if (c1) activeCharts.push(new Chart(c1, { type: 'doughnut', data: { labels: [t('outboundContainers'), t('inboundContainers')], datasets: [{ data: [DB.containers.filter(c => c.direction === 'EXPORT').length, DB.containers.filter(c => c.direction === 'IMPORT').length], backgroundColor: ['#0A192F', '#0D9488'] }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } }));
+      const c2 = document.getElementById('chart-veh');
+      if (c2) activeCharts.push(new Chart(c2, { type: 'bar', data: { labels: [t('st_WAITING'), t('st_LOADED'), t('st_DELIVERED')], datasets: [{ label: isAr() ? 'العدد' : 'Count', data: [DB.vehicles.filter(v => v.status === 'WAITING').length, DB.vehicles.filter(v => v.status === 'LOADED').length, DB.vehicles.filter(v => v.status === 'DELIVERED').length], backgroundColor: ['#F59E0B', '#2563EB', '#0D9488'], borderRadius: 5 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } }));
+      const c3 = document.getElementById('chart-comm');
+      if (c3) activeCharts.push(new Chart(c3, { type: 'doughnut', data: { labels: [t('commReceived'), t('commPending')], datasets: [{ data: [DB.containers.filter(c => c.direction === 'EXPORT' && c.commissionStatus === 'RECEIVED').length, DB.containers.filter(c => c.direction === 'EXPORT' && c.commissionStatus === 'PENDING').length], backgroundColor: ['#0D9488', '#D4AF37'] }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } } }));
+    }
+
+    // =========================================================================
+    // 6. MODULE: VEHICLES & TRUCKS ("شحن الشاحنات والمركبات") — MODIFICATION #1 & #2
+    // =========================================================================
+    function renderVehicles() {
+      const counts = {
+        ALL: DB.vehicles.length,
+        WAITING: DB.vehicles.filter(v => v.status === 'WAITING').length,
+        LOADED: DB.vehicles.filter(v => v.status === 'LOADED').length,
+        DELIVERED: DB.vehicles.filter(v => v.status === 'DELIVERED').length,
+      };
+      const list = UI.vehicleTab === 'ALL' ? DB.vehicles : DB.vehicles.filter(v => v.status === UI.vehicleTab);
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">${esc(t('nav_vehicles'))}</h2>
+              <p class="text-xs text-[#F3D578]/85">${isAr()?'السجل الرسمي للسيارات والشاحنات حسب الحالة':'Official Vehicle & Truck Registry by Status'}</p>
+            </div>
+            <button onclick="openVehicleModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#B59024] text-[#081424] text-xs font-extrabold flex items-center gap-1.5 shadow-lg hover:brightness-110">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> ${esc(t('addVehicle'))}
+            </button>
+          </div>
+
+          <!-- Official Status Registry Tabs -->
+          <div class="flex flex-wrap gap-2">
+            ${[
+              { id: 'ALL', label: t('all'), cnt: counts.ALL },
+              { id: 'WAITING', label: t('st_WAITING'), cnt: counts.WAITING },
+              { id: 'LOADED', label: t('st_LOADED'), cnt: counts.LOADED },
+              { id: 'DELIVERED', label: t('st_DELIVERED'), cnt: counts.DELIVERED },
+            ].map(tb => `
+              <button onclick="UI.vehicleTab='${tb.id}';render()" class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition ${UI.vehicleTab===tb.id ? 'bg-[#2563EB] text-white border border-[#F3D578]/60 shadow' : 'bg-white/90 text-[#0A192F] hover:bg-white'}">
+                <span>${esc(tb.label)}</span>
+                <span class="px-1.5 py-0.5 rounded-md text-[10px] ${UI.vehicleTab===tb.id ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}">${tb.cnt}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Mobile Card View (< md) -->
+          <div class="grid grid-cols-1 gap-3 md:hidden">
+            ${list.map(v => {
+              const d = daysBetween(v.arrivalDate);
+              return `
+                <div class="erp-card rounded-xl p-4 space-y-2.5 text-xs">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="font-extrabold text-sm text-[#0A192F]">${esc(v.plate)}</div>
+                      ${v.model ? `<div class="text-[11px] text-slate-500">${esc(v.model)}</div>` : ''}
+                    </div>
+                    ${statusBadge(v.status)}
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                    <div><span class="text-slate-500 block text-[10px]">${esc(t('th_cargo'))}</span><strong>${esc(v.cargoType)}</strong></div>
+                    <div><span class="text-slate-500 block text-[10px]">${esc(t('th_load'))}</span><strong>${esc(v.loadWeight)} ${esc(v.loadUnit || 'طن')}</strong></div>
+                    <div><span class="text-slate-500 block text-[10px]">${esc(t('th_driver'))}</span><strong>${esc(v.driver)}</strong></div>
+                    <div><span class="text-slate-500 block text-[10px]">${isAr()?'الهاتف':'Phone'}</span><a href="tel:${esc(v.driverPhone)}" class="font-bold text-[#2563EB] underline" dir="ltr">${esc(v.driverPhone)}</a></div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <span class="text-[11px] text-slate-500">${v.status === 'WAITING' ? (isAr() ? `انتظار: ${d} يوم` : `Waiting: ${d}d`) : (v.loadingDate || v.arrivalDate)}</span>
+                    <div class="flex gap-1.5">
+                      ${v.status === 'WAITING' ? `<button onclick="openConvertVehicleModal('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#0D9488] text-white font-bold">${esc(t('convertToLoaded'))}</button>` : ''}
+                      ${v.status === 'LOADED' ? `<button onclick="setVehicleStatus('${v.id}','DELIVERED')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">${esc(t('markDelivered'))}</button>` : ''}
+                      <button onclick="openVehicleModal('${v.id}')" class="p-1.5 rounded-lg bg-slate-100 text-slate-700"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                      <button onclick="deleteVehicle('${v.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('') || `<div class="erp-card rounded-xl p-8 text-center text-slate-500 text-xs">${esc(t('noData'))}</div>`}
+          </div>
+
+          <!-- Desktop Enterprise Table (>= md) -->
+          <div class="hidden md:block erp-card rounded-xl overflow-x-auto">
+            <table class="w-full text-xs text-start">
+              <thead class="bg-slate-50 text-slate-600 border-b">
+                <tr>
+                  <th class="px-4 py-3 text-start">${esc(t('th_vehicle'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_cargo'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_load'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_driver'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_status'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_actions'))}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${list.map(v => {
+                  const d = daysBetween(v.arrivalDate);
+                  return `
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="px-4 py-3">
+                        <div class="font-extrabold text-[#0A192F]">${esc(v.plate)}</div>
+                        <div class="text-[11px] text-slate-500">${esc(v.model || '')} ${v.vesselId ? '• ' + esc(DB.vessels.find(x => x.id === v.vesselId)?.name || '') : ''}</div>
+                      </td>
+                      <td class="px-4 py-3 font-semibold">${esc(v.cargoType)}</td>
+                      <td class="px-4 py-3 font-bold text-[#0A192F]">${esc(v.loadWeight)} ${esc(v.loadUnit || 'طن')}</td>
+                      <td class="px-4 py-3">
+                        <div class="font-bold">${esc(v.driver)}</div>
+                        <a href="tel:${esc(v.driverPhone)}" class="text-[11px] text-[#2563EB] hover:underline" dir="ltr">${esc(v.driverPhone)}</a>
+                      </td>
+                      <td class="px-4 py-3">
+                        <div class="flex flex-col items-start gap-1">
+                          ${statusBadge(v.status)}
+                          ${v.status === 'WAITING' ? `<span class="text-[10px] font-bold ${d >= 7 ? 'text-rose-600' : d >= 3 ? 'text-amber-600' : 'text-emerald-600'}">${d === 0 ? '< 24h' : d + (isAr() ? ' أيام انتظار' : 'd waiting')}</span>` : ''}
+                        </div>
+                      </td>
+                      <td class="px-4 py-3">
+                        <div class="flex items-center gap-1.5">
+                          ${v.status === 'WAITING' ? `<button onclick="openConvertVehicleModal('${v.id}')" class="px-2.5 py-1 rounded-lg bg-[#0D9488] text-white font-bold">${esc(t('convertToLoaded'))}</button>` : ''}
+                          ${v.status === 'LOADED' ? `<button onclick="setVehicleStatus('${v.id}','DELIVERED')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">${esc(t('markDelivered'))}</button>` : ''}
+                          <button onclick="openVehicleModal('${v.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                          <button onclick="deleteVehicle('${v.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">${esc(t('noData'))}</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openVehicleModal(id = '') {
+      const v = DB.vehicles.find(x => x.id === id) || {
+        id: genId('vh'), plate: '', model: '', cargoType: '', loadWeight: '', loadUnit: 'طن',
+        driver: '', driverPhone: '', merchantId: DB.merchants[0]?.id || '', vesselId: '',
+        status: 'WAITING', arrivalDate: todayStr(), loadingDate: '', notes: ''
+      };
+      openModal(id ? t('edit') : t('addVehicle'), `
+        <form onsubmit="saveVehicleForm(event,'${v.id}')" class="space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'حالة السيارة *':'Vehicle Status *'}</label>
+              <select id="vh-st" class="w-full border rounded-lg px-3 py-2 font-bold">
+                <option value="WAITING" ${v.status==='WAITING'?'selected':''}>${esc(t('st_WAITING'))}</option>
+                <option value="LOADED" ${v.status==='LOADED'?'selected':''}>${esc(t('st_LOADED'))}</option>
+                <option value="DELIVERED" ${v.status==='DELIVERED'?'selected':''}>${esc(t('st_DELIVERED'))}</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'رقم السيارة (اللوحة) *':'Vehicle Plate / Number *'}</label>
+              <input id="vh-plate" required value="${esc(v.plate)}" placeholder="مثال: دمشق 482190" class="w-full border rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'نوع / موديل السيارة (اختياري)':'Vehicle Model (Optional)'}</label>
+              <input id="vh-model" value="${esc(v.model)}" placeholder="مثال: Mercedes Actros" class="w-full border rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'نوع البضاعة المحمّلة *':'Cargo Type *'}</label>
+              <input id="vh-cargo" required value="${esc(v.cargoType)}" placeholder="مثال: مواد غذائية / حديد" class="w-full border rounded-lg px-3 py-2" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="col-span-2">
+                <label class="block font-bold mb-1">${isAr()?'الحمولة *':'Load Weight *'}</label>
+                <input id="vh-load" type="number" step="0.1" required value="${esc(v.loadWeight)}" placeholder="24" class="w-full border rounded-lg px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold mb-1">${isAr()?'الوحدة':'Unit'}</label>
+                <select id="vh-unit" class="w-full border rounded-lg px-2 py-2">
+                  <option value="طن" ${v.loadUnit==='طن'?'selected':''}>طن</option>
+                  <option value="كغ" ${v.loadUnit==='كغ'?'selected':''}>كغ</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'اسم السائق *':'Driver Name *'}</label>
+              <input id="vh-driver" required value="${esc(v.driver)}" class="w-full border rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'رقم هاتف السائق *':'Driver Phone *'}</label>
+              <input id="vh-phone" required value="${esc(v.driverPhone)}" placeholder="+963 9XX XXX XXX" dir="ltr" class="w-full border rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'السفينة المرتبطة (اختياري)':'Associated Vessel'}</label>
+              <select id="vh-vessel" class="w-full border rounded-lg px-3 py-2">
+                <option value="">-- ${isAr()?'بدون سفينة':'None'} --</option>
+                ${DB.vessels.map(x => `<option value="${x.id}" ${v.vesselId===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">${isAr()?'ملاحظات':'Notes'}</label>
+            <input id="vh-notes" value="${esc(v.notes)}" class="w-full border rounded-lg px-3 py-2" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2 border-t">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 border rounded-lg font-bold">${esc(t('cancel'))}</button>
+            <button type="submit" class="px-5 py-2 bg-[#2563EB] text-white rounded-lg font-bold">${esc(t('save'))}</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveVehicleForm(e, id) {
+      e.preventDefault();
+      const status = document.getElementById('vh-st').value;
+      const rec = {
+        id,
+        plate: document.getElementById('vh-plate').value.trim(),
+        model: document.getElementById('vh-model').value.trim(),
+        cargoType: document.getElementById('vh-cargo').value.trim(),
+        loadWeight: Number(document.getElementById('vh-load').value) || 0,
+        loadUnit: document.getElementById('vh-unit').value,
+        driver: document.getElementById('vh-driver').value.trim(),
+        driverPhone: document.getElementById('vh-phone').value.trim(),
+        vesselId: document.getElementById('vh-vessel').value,
+        merchantId: DB.merchants[0]?.id || '',
+        status,
+        arrivalDate: todayStr(),
+        loadingDate: status === 'LOADED' ? todayStr() : '',
+        notes: document.getElementById('vh-notes').value.trim()
+      };
+      const idx = DB.vehicles.findIndex(x => x.id === id);
+      if (idx >= 0) DB.vehicles[idx] = { ...DB.vehicles[idx], ...rec };
+      else DB.vehicles.unshift(rec);
+      saveDB(); logAudit('VEHICLE_SAVE', 'vehicles', rec.plate, `حفظ السيارة ${rec.plate} (${rec.status})`);
+      closeModal(); showToast(isAr() ? 'تم حفظ السيارة في السجل بنجاح' : 'Vehicle saved to registry'); render();
+    }
+
+    function openConvertVehicleModal(id) {
+      const v = DB.vehicles.find(x => x.id === id);
+      if (!v) return;
+      openModal(t('convertToLoaded'), `
+        <form onsubmit="confirmConvertVehicle(event,'${v.id}')" class="space-y-3 text-xs">
+          <div class="p-3 rounded-lg bg-teal-50 border border-teal-200 font-bold text-teal-900">${esc(v.plate)} — ${esc(v.driver)} (${esc(v.cargoType)})</div>
+          <div><label class="block font-bold mb-1">${isAr()?'السفينة المقصودة':'Destination Vessel'}</label><select id="cv-vs" class="w-full border rounded-lg px-3 py-2">${DB.vessels.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div>
+          <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal()" class="px-3.5 py-1.5 border rounded-lg font-bold">${esc(t('cancel'))}</button><button type="submit" class="px-4 py-1.5 bg-[#0D9488] text-white rounded-lg font-bold">${esc(t('confirm'))}</button></div>
+        </form>
+      `, 'max-w-md');
+    }
+
+    function confirmConvertVehicle(e, id) {
+      e.preventDefault();
+      const v = DB.vehicles.find(x => x.id === id);
+      if (!v) return;
+      v.status = 'LOADED'; v.vesselId = document.getElementById('cv-vs').value; v.loadingDate = todayStr();
+      saveDB(); logAudit('VEHICLE_LOADED', 'vehicles', v.plate, 'تحويل السيارة إلى محمّل');
+      closeModal(); showToast(isAr() ? 'تم تحويل السيارة إلى محمّل' : 'Converted to Loaded'); render();
+    }
+
+    function setVehicleStatus(id, st) {
+      const v = DB.vehicles.find(x => x.id === id);
+      if (v) { v.status = st; saveDB(); logAudit('VEHICLE_STATUS', 'vehicles', v.plate, `تحديث الحالة إلى ${st}`); showToast(isAr() ? 'تم تحديث الحالة' : 'Status updated'); render(); }
+    }
+    function deleteVehicle(id) {
+      DB.vehicles = DB.vehicles.filter(x => x.id !== id);
+      saveDB(); showToast(isAr() ? 'تم حذف السيارة من السجل' : 'Vehicle deleted'); render();
+    }
+
+    // =========================================================================
+    // 7. MODULE: BOOKINGS MANAGEMENT ("إدارة الحجوزات") — MODIFICATION #3
+    // =========================================================================
+    function renderBookings() {
+      const list = byBranch(DB.bookings);
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">${esc(t('nav_bookings'))}</h2>
+              <p class="text-xs text-[#F3D578]/85">${isAr()?'إدارة طلبات حجز الحاويات والبرادات والمواد الخطرة':'Container, Reefer & Hazmat Booking Management'}</p>
+            </div>
+            <button onclick="openBookingModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#B59024] text-[#081424] text-xs font-extrabold flex items-center gap-1.5 shadow-lg hover:brightness-110">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> ${esc(t('addBooking'))}
+            </button>
+          </div>
+
+          <!-- Mobile Card View -->
+          <div class="grid grid-cols-1 gap-3 md:hidden">
+            ${list.map(b => `
+              <div class="erp-card rounded-xl p-4 space-y-2.5 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="font-extrabold text-[#2563EB]">${esc(b.bookingNumber)}</div>
+                    <div class="font-bold text-[#0A192F]">${esc(DB.merchants.find(m => m.id === b.merchantId)?.commercialName || '-')}</div>
+                  </div>
+                  ${statusBadge(b.status)}
+                </div>
+                <div class="p-2.5 bg-slate-50 rounded-lg border space-y-1">
+                  <div><strong>${esc(t('th_route'))}:</strong> ${esc(b.originPort)} ← ${esc(b.destinationPort)}</div>
+                  <div><strong>${esc(t('th_cargo'))}:</strong> ${esc(b.cargoType)} (${esc(b.weight)} ${esc(b.weightUnit || 'طن')})</div>
+                  <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span class="px-2 py-0.5 rounded bg-blue-50 text-[#2563EB] font-bold">${b.qty} × ${esc(b.containerType)}</span>
+                    ${b.isReefer ? `<span class="px-2 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200 font-bold">❄ ${esc(t('reeferBadge'))} ${esc(b.reeferTemp)}</span>` : ''}
+                    ${b.hazmat ? `<span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold">⚠ ${esc(t('hazmatYes'))}</span>` : ''}
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${b.status === 'PENDING' ? `<button onclick="confirmBooking('${b.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">${esc(t('confirm'))}</button>` : ''}
+                  ${b.status === 'CONFIRMED' ? `<button onclick="convertBookingToShipment('${b.id}')" class="px-3 py-1.5 rounded-lg bg-[#0D9488] text-white font-bold">${esc(t('convertToShipment'))}</button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Desktop Table View -->
+          <div class="hidden md:block erp-card rounded-xl overflow-x-auto">
+            <table class="w-full text-xs text-start">
+              <thead class="bg-slate-50 text-slate-600 border-b">
+                <tr>
+                  <th class="px-4 py-3 text-start">${esc(t('th_bookingNo'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_merchant'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_route'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_cargo'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_containerType'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_hazmat'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_status'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_actions'))}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${list.map(b => `
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="px-4 py-3 font-extrabold text-[#2563EB]">${esc(b.bookingNumber)}</td>
+                    <td class="px-4 py-3 font-bold">${esc(DB.merchants.find(m => m.id === b.merchantId)?.commercialName || '-')}</td>
+                    <td class="px-4 py-3"><div>${esc(b.originPort)}</div><div class="text-[11px] text-slate-500">← ${esc(b.destinationPort)}</div></td>
+                    <td class="px-4 py-3"><div class="font-semibold">${esc(b.cargoType)}</div><div class="text-[11px] text-slate-500">${esc(b.weight)} ${esc(b.weightUnit || 'طن')}</div></td>
+                    <td class="px-4 py-3">
+                      <div class="font-bold">${b.qty} × ${esc(b.containerType)}</div>
+                      ${b.isReefer ? `<span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-cyan-50 text-cyan-800 border border-cyan-200 text-[10px] font-bold">❄ ${esc(t('reeferBadge'))} ${esc(b.reeferTemp)}</span>` : ''}
+                    </td>
+                    <td class="px-4 py-3">
+                      ${b.hazmat
+                        ? `<span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">⚠ ${esc(t('hazmatYes'))}</span><div class="text-[10px] text-rose-600 mt-0.5">${esc(b.hazmatDetails || '')}</div>`
+                        : `<span class="text-slate-500">${esc(t('hazmatNo'))}</span>`}
+                    </td>
+                    <td class="px-4 py-3">${statusBadge(b.status)}</td>
+                    <td class="px-4 py-3 flex flex-wrap gap-1.5">
+                      ${b.status === 'PENDING' ? `<button onclick="confirmBooking('${b.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">${esc(t('confirm'))}</button>` : ''}
+                      ${b.status === 'CONFIRMED' ? `<button onclick="convertBookingToShipment('${b.id}')" class="px-2.5 py-1 rounded-lg bg-[#0D9488] text-white font-bold">${esc(t('convertToShipment'))}</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openBookingModal(fixedMerchantId = '') {
+      openModal(t('addBooking'), `
+        <form onsubmit="saveBookingForm(event,'${fixedMerchantId}')" class="space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${!fixedMerchantId ? `
+              <div>
+                <label class="block font-bold mb-1">${esc(t('th_merchant'))} *</label>
+                <select id="bk-m" class="w-full border rounded-lg px-3 py-2">${DB.merchants.map(m => `<option value="${m.id}">${esc(m.commercialName)}</option>`).join('')}</select>
+              </div>
+            ` : ''}
+            <div>
+              <label class="block font-bold mb-1">${esc(t('th_cargo'))} *</label>
+              <input id="bk-cg" required placeholder="مثال: مواد غذائية / أدوية / إلكترونيات" class="w-full border rounded-lg px-3 py-2" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="col-span-2">
+                <label class="block font-bold mb-1">${isAr()?'وزن البضاعة *':'Cargo Weight *'}</label>
+                <input id="bk-wt" type="number" step="0.1" required placeholder="24" class="w-full border rounded-lg px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold mb-1">${isAr()?'الوحدة':'Unit'}</label>
+                <select id="bk-wu" class="w-full border rounded-lg px-2 py-2"><option value="طن">طن</option><option value="كغ">كغ</option></select>
+              </div>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'عدد الحاويات':'Quantity'}</label>
+              <input id="bk-qty" type="number" min="1" value="1" class="w-full border rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'من ميناء (الانطلاق) *':'Origin Port *'}</label>
+              <input id="bk-op" list="ports-list" required value="${PORTS[0]}" class="w-full border rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'إلى ميناء (الوصول) *':'Destination Port *'}</label>
+              <input id="bk-dp" list="ports-list" required value="${PORTS[2]}" class="w-full border rounded-lg px-3 py-2" />
+            </div>
+            <datalist id="ports-list">${PORTS.map(p => `<option value="${p}"></option>`).join('')}</datalist>
+
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'نوع الحاوية أو براد *':'Container / Reefer Type *'}</label>
+              <select id="bk-ct" onchange="toggleReeferField('bk-ct','bk-reefer-wrap')" class="w-full border rounded-lg px-3 py-2">
+                ${CONTAINER_TYPES.map(c => `<option value="${esc(c.value)}" data-reefer="${c.isReefer}">${esc(c.value)}</option>`).join('')}
+              </select>
+            </div>
+            <div id="bk-reefer-wrap" class="hidden">
+              <label class="block font-bold mb-1 text-cyan-800">${isAr()?'درجة حرارة البراد المطلوبة':'Required Reefer Temp'}</label>
+              <input id="bk-temp" placeholder="مثال: -18°C أو +4°C" class="w-full border border-cyan-300 bg-cyan-50/40 rounded-lg px-3 py-2" />
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-200 space-y-2">
+            <label class="flex items-center gap-2 font-bold text-rose-800 cursor-pointer">
+              <input id="bk-haz" type="checkbox" onchange="document.getElementById('bk-haz-wrap').classList.toggle('hidden', !this.checked)" class="w-4 h-4 accent-rose-600" />
+              <span>${isAr()?'هل تحتوي البضاعة على مواد خطرة؟ (Hazardous / IMO)':'Does this cargo contain Hazardous Materials?'}</span>
+            </label>
+            <div id="bk-haz-wrap" class="hidden">
+              <input id="bk-haz-det" placeholder="${isAr()?'أدخل فئة الخطورة أو التفاصيل (مثال: IMO Class 3 - مواد قابلة للاشتعال)':'Enter IMO Class / Hazmat Details'}" class="w-full border border-rose-300 bg-white rounded-lg px-3 py-1.5" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold mb-1">${isAr()?'ملاحظات إضافية':'Additional Notes'}</label>
+            <input id="bk-notes" class="w-full border rounded-lg px-3 py-2" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2 border-t">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 border rounded-lg font-bold">${esc(t('cancel'))}</button>
+            <button type="submit" class="px-5 py-2 bg-[#2563EB] text-white rounded-lg font-bold">${esc(t('save'))}</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function toggleReeferField(selId, wrapId) {
+      const sel = document.getElementById(selId);
+      const wrap = document.getElementById(wrapId);
+      if (!sel || !wrap) return;
+      const isReef = sel.options[sel.selectedIndex]?.getAttribute('data-reefer') === 'true';
+      wrap.classList.toggle('hidden', !isReef);
+    }
+
+    function saveBookingForm(e, fixedMerchantId) {
+      e.preventDefault();
+      const ctSel = document.getElementById('bk-ct');
+      const isReefer = ctSel.options[ctSel.selectedIndex]?.getAttribute('data-reefer') === 'true';
+      const hazmat = document.getElementById('bk-haz').checked;
+      const bk = {
+        id: genId('bk'),
+        bookingNumber: 'BK-2026-' + Math.floor(810 + Math.random() * 180),
+        merchantId: fixedMerchantId || document.getElementById('bk-m').value,
+        branchId: 'br_lat',
+        originPort: document.getElementById('bk-op').value.trim(),
+        destinationPort: document.getElementById('bk-dp').value.trim(),
+        cargoType: document.getElementById('bk-cg').value.trim(),
+        weight: Number(document.getElementById('bk-wt').value) || 0,
+        weightUnit: document.getElementById('bk-wu').value,
+        containerType: ctSel.value,
+        isReefer,
+        reeferTemp: isReefer ? (document.getElementById('bk-temp').value.trim() || '-18°C') : '',
+        hazmat,
+        hazmatDetails: hazmat ? document.getElementById('bk-haz-det').value.trim() : '',
+        qty: Number(document.getElementById('bk-qty').value) || 1,
+        notes: document.getElementById('bk-notes').value.trim(),
+        status: 'PENDING',
+        createdAt: todayStr()
+      };
+      DB.bookings.unshift(bk);
+      DB.approvals.unshift({ id: genId('apr'), type: 'BOOKING', entityId: bk.id, entityRef: bk.bookingNumber, merchantId: bk.merchantId, summary: `حجز جديد: ${bk.cargoType} (${bk.originPort} ← ${bk.destinationPort})`, status: 'PENDING', date: todayStr(), reason: '' });
+      pushNotif('حجز جديد ' + bk.bookingNumber, bk.cargoType, 'bookings');
+      saveDB(); logAudit('BOOKING_CREATE', 'bookings', bk.bookingNumber, `Created booking (${bk.containerType})`);
+      closeModal(); showToast(isAr() ? `تم تسجيل الحجز ${bk.bookingNumber}` : `Booking ${bk.bookingNumber} created`); render();
+    }
+
+    function confirmBooking(id) {
+      const bk = DB.bookings.find(x => x.id === id);
+      if (bk) { bk.status = 'CONFIRMED'; saveDB(); logAudit('BOOKING_CONFIRM', 'bookings', bk.bookingNumber, 'Confirmed'); showToast(isAr() ? 'تم تأكيد الحجز' : 'Booking confirmed'); render(); }
+    }
+
+    function convertBookingToShipment(id) {
+      const bk = DB.bookings.find(x => x.id === id);
+      if (!bk) return;
+      const sh = {
+        id: genId('sh'), shipmentNumber: 'SHP-2026-' + Math.floor(510 + Math.random() * 480),
+        bookingId: bk.id, merchantId: bk.merchantId, branchId: bk.branchId,
+        vesselId: DB.vessels[0]?.id || '', voyageId: DB.voyages[0]?.id || '',
+        originPort: bk.originPort, destinationPort: bk.destinationPort, cargoDesc: bk.cargoType,
+        weight: bk.weight, status: 'BOOKED', etd: daysOffset(3), eta: daysOffset(13),
+        milestones: [{ date: todayStr(), event: `تم التحويل من الحجز المؤكد ${bk.bookingNumber}` }]
+      };
+      bk.status = 'CONVERTED_TO_SHIPMENT';
+      DB.shipments.unshift(sh);
+      saveDB(); logAudit('BOOKING_TO_SHIPMENT', 'shipments', sh.shipmentNumber, `Converted from ${bk.bookingNumber}`);
+      showToast(isAr() ? `تم إنشاء الشحنة ${sh.shipmentNumber}` : `Shipment ${sh.shipmentNumber} created`); render();
+    }
+
+    // =========================================================================
+    // 8. MODULE: TWO-WAY QUOTATIONS ("عروض الأسعار") — MODIFICATION #4
+    // =========================================================================
+    function renderQuotations() {
+      const list = byBranch(DB.quotations);
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">${esc(t('nav_quotations'))}</h2>
+              <p class="text-xs text-[#F3D578]/85">${isAr()?'يقدم المستخدم طلب عرض السعر بمعلومات شحنته، وتقوم الإدارة بالرد بالسعر المناسب':'Customers submit shipment inquiries; Admin replies with official pricing'}</p>
+            </div>
+            <button onclick="openRequestQuoteModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#B59024] text-[#081424] text-xs font-extrabold flex items-center gap-1.5 shadow-lg">
+              <i data-lucide="send" class="w-4 h-4"></i> ${esc(t('requestQuoteUser'))}
+            </button>
+          </div>
+
+          <!-- Mobile Card View -->
+          <div class="grid grid-cols-1 gap-3 md:hidden">
+            ${list.map(q => `
+              <div class="erp-card rounded-xl p-4 space-y-2.5 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="font-extrabold text-[#2563EB]">${esc(q.quoteNumber)}</div>
+                    <div class="font-bold text-[#0A192F]">${esc(DB.merchants.find(m => m.id === q.merchantId)?.commercialName || '-')}</div>
+                  </div>
+                  ${statusBadge(q.status)}
+                </div>
+                <div class="p-2.5 bg-slate-50 rounded-lg border space-y-1">
+                  <div><strong>${esc(t('th_route'))}:</strong> ${esc(q.originPort)} ← ${esc(q.destinationPort)}</div>
+                  <div><strong>${esc(t('th_cargo'))}:</strong> ${esc(q.cargoType)} (${esc(q.weight)} ${esc(q.weightUnit || 'طن')})</div>
+                  <div><strong>${esc(t('th_containerType'))}:</strong> ${q.qty} × ${esc(q.containerType)} ${q.isReefer ? `(${esc(q.reeferTemp)})` : ''} ${q.hazmat ? `<span class="text-rose-600 font-bold">• ⚠ ${esc(t('hazmatYes'))}</span>` : ''}</div>
+                  ${q.price ? `<div class="pt-1 text-sm font-extrabold text-[#0A192F]">${esc(t('th_price'))}: ${fmtMoney(q.price, q.currency)}</div>` : `<div class="pt-1 text-amber-700 font-bold">${esc(t('st_PENDING_PRICING'))}</div>`}
+                  ${q.adminReply ? `<div class="text-[11px] text-teal-800 bg-teal-50 p-2 rounded border border-teal-200 mt-1"><strong>${isAr()?'رد الإدارة:':'Admin Reply:'}</strong> ${esc(q.adminReply)}</div>` : ''}
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${q.status === 'PENDING_PRICING' ? `<button onclick="openReplyPriceModal('${q.id}')" class="px-3 py-1.5 rounded-lg bg-[#2563EB] text-white font-bold">${esc(t('replyWithPrice'))}</button>` : ''}
+                  ${q.status === 'SENT' ? `<button onclick="setQuoteStatus('${q.id}','ACCEPTED')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">${esc(t('acceptOffer'))}</button><button onclick="setQuoteStatus('${q.id}','REJECTED')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold">${esc(t('rejectOffer'))}</button>` : ''}
+                  ${q.status === 'ACCEPTED' ? `<button onclick="convertQuoteToBooking('${q.id}')" class="px-3 py-1.5 rounded-lg bg-[#0D9488] text-white font-bold">${esc(t('convertToBooking'))}</button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Desktop Table View -->
+          <div class="hidden md:block erp-card rounded-xl overflow-x-auto">
+            <table class="w-full text-xs text-start">
+              <thead class="bg-slate-50 text-slate-600 border-b">
+                <tr>
+                  <th class="px-4 py-3 text-start">${esc(t('th_quoteNo'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_merchant'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_route'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_cargo'))} / ${esc(t('th_containerType'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_price'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_status'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_actions'))}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${list.map(q => `
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="px-4 py-3 font-extrabold text-[#2563EB]">${esc(q.quoteNumber)}</td>
+                    <td class="px-4 py-3 font-bold">${esc(DB.merchants.find(m => m.id === q.merchantId)?.commercialName || '-')}</td>
+                    <td class="px-4 py-3"><div>${esc(q.originPort)}</div><div class="text-[11px] text-slate-500">← ${esc(q.destinationPort)}</div></td>
+                    <td class="px-4 py-3">
+                      <div class="font-semibold">${esc(q.cargoType)} (${esc(q.weight)} ${esc(q.weightUnit || 'طن')})</div>
+                      <div class="text-[11px] text-slate-500">${q.qty} × ${esc(q.containerType)} ${q.isReefer ? `❄ ${esc(q.reeferTemp)}` : ''} ${q.hazmat ? `<span class="text-rose-600 font-bold">• ⚠ ${esc(t('hazmatYes'))}</span>` : ''}</div>
+                    </td>
+                    <td class="px-4 py-3">
+                      ${q.price ? `<div class="font-extrabold text-[#0A192F]">${fmtMoney(q.price, q.currency)}</div><div class="text-[10px] text-slate-500 max-w-[180px] truncate">${esc(q.adminReply || '')}</div>` : `<span class="text-amber-700 font-bold">${esc(t('st_PENDING_PRICING'))}</span>`}
+                    </td>
+                    <td class="px-4 py-3">${statusBadge(q.status)}</td>
+                    <td class="px-4 py-3 flex flex-wrap gap-1.5">
+                      ${q.status === 'PENDING_PRICING' ? `<button onclick="openReplyPriceModal('${q.id}')" class="px-3 py-1.5 rounded-lg bg-[#2563EB] text-white font-bold shadow-sm">${esc(t('replyWithPrice'))}</button>` : ''}
+                      ${q.status === 'SENT' ? `<button onclick="setQuoteStatus('${q.id}','ACCEPTED')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">${esc(t('acceptOffer'))}</button><button onclick="setQuoteStatus('${q.id}','REJECTED')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">${esc(t('rejectOffer'))}</button>` : ''}
+                      ${q.status === 'ACCEPTED' ? `<button onclick="convertQuoteToBooking('${q.id}')" class="px-2.5 py-1 rounded-lg bg-[#0D9488] text-white font-bold">${esc(t('convertToBooking'))}</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openRequestQuoteModal(fixedMerchantId = '') {
+      openModal(t('requestQuoteUser'), `
+        <form onsubmit="saveQuoteRequestForm(event,'${fixedMerchantId}')" class="space-y-3 text-xs">
+          <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 font-semibold">
+            ${isAr()?'أدخل تفاصيل شحنتك المطلوبة بدون سعر، وسيتم إرسال الطلب للإدارة للرد عليك بالتسعيرة الرسمية.':'Submit your shipment details without a price; Admin will reply with an official quotation.'}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${!fixedMerchantId ? `<div><label class="block font-bold mb-1">${esc(t('th_merchant'))}</label><select id="qr-m" class="w-full border rounded-lg px-3 py-2">${DB.merchants.map(m => `<option value="${m.id}">${esc(m.commercialName)}</option>`).join('')}</select></div>` : ''}
+            <div><label class="block font-bold mb-1">${esc(t('th_cargo'))} *</label><input id="qr-cg" required placeholder="مثال: مواد غذائية / قطع غيار" class="w-full border rounded-lg px-3 py-2" /></div>
+            <div><label class="block font-bold mb-1">${isAr()?'من ميناء *':'Origin Port *'}</label><input id="qr-op" list="ports-list-q" required value="${PORTS[0]}" class="w-full border rounded-lg px-3 py-2" /></div>
+            <div><label class="block font-bold mb-1">${isAr()?'إلى ميناء *':'Destination Port *'}</label><input id="qr-dp" list="ports-list-q" required value="${PORTS[2]}" class="w-full border rounded-lg px-3 py-2" /></div>
+            <datalist id="ports-list-q">${PORTS.map(p => `<option value="${p}"></option>`).join('')}</datalist>
+            <div><label class="block font-bold mb-1">${isAr()?'الوزن (طن) *':'Weight (Ton) *'}</label><input id="qr-wt" type="number" step="0.1" required value="20" class="w-full border rounded-lg px-3 py-2" /></div>
+            <div><label class="block font-bold mb-1">${isAr()?'عدد الحاويات':'Quantity'}</label><input id="qr-qty" type="number" min="1" value="1" class="w-full border rounded-lg px-3 py-2" /></div>
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'نوع الحاوية أو براد':'Container / Reefer Type'}</label>
+              <select id="qr-ct" onchange="toggleReeferField('qr-ct','qr-reefer-wrap')" class="w-full border rounded-lg px-3 py-2">
+                ${CONTAINER_TYPES.map(c => `<option value="${esc(c.value)}" data-reefer="${c.isReefer}">${esc(c.value)}</option>`).join('')}
+              </select>
+            </div>
+            <div id="qr-reefer-wrap" class="hidden">
+              <label class="block font-bold mb-1 text-cyan-800">${isAr()?'درجة حرارة البراد':'Reefer Temp'}</label>
+              <input id="qr-temp" placeholder="-18°C" class="w-full border border-cyan-300 rounded-lg px-3 py-2" />
+            </div>
+          </div>
+          <label class="flex items-center gap-2 font-bold text-rose-700 cursor-pointer">
+            <input id="qr-haz" type="checkbox" class="w-4 h-4 accent-rose-600" />
+            <span>${isAr()?'تحتوي على مواد خطرة (Hazardous)':'Contains Hazardous Materials'}</span>
+          </label>
+          <div><label class="block font-bold mb-1">${isAr()?'ملاحظات المستخدم':'Customer Notes'}</label><input id="qr-notes" class="w-full border rounded-lg px-3 py-2" /></div>
+          <div class="flex justify-end gap-2 pt-2 border-t"><button type="button" onclick="closeModal()" class="px-4 py-2 border rounded-lg font-bold">${esc(t('cancel'))}</button><button type="submit" class="px-5 py-2 bg-[#2563EB] text-white rounded-lg font-bold">${isAr()?'إرسال الطلب':'Submit Inquiry'}</button></div>
+        </form>
+      `);
+    }
+
+    function saveQuoteRequestForm(e, fixedMerchantId) {
+      e.preventDefault();
+      const ctSel = document.getElementById('qr-ct');
+      const isReefer = ctSel.options[ctSel.selectedIndex]?.getAttribute('data-reefer') === 'true';
+      const q = {
+        id: genId('qt'), quoteNumber: 'QT-2026-' + Math.floor(310 + Math.random() * 680),
+        merchantId: fixedMerchantId || document.getElementById('qr-m').value, branchId: 'br_lat',
+        originPort: document.getElementById('qr-op').value.trim(),
+        destinationPort: document.getElementById('qr-dp').value.trim(),
+        cargoType: document.getElementById('qr-cg').value.trim(),
+        weight: Number(document.getElementById('qr-wt').value) || 0, weightUnit: 'طن',
+        containerType: ctSel.value, isReefer, reeferTemp: isReefer ? (document.getElementById('qr-temp').value.trim() || '-18°C') : '',
+        hazmat: document.getElementById('qr-haz').checked, hazmatDetails: '',
+        qty: Number(document.getElementById('qr-qty').value) || 1,
+        customerNotes: document.getElementById('qr-notes').value.trim(),
+        price: null, currency: 'USD', validUntil: '', adminReply: '',
+        status: 'PENDING_PRICING', createdAt: todayStr()
+      };
+      DB.quotations.unshift(q);
+      pushNotif('طلب عرض سعر جديد ' + q.quoteNumber, `${q.cargoType} (${q.originPort} ← ${q.destinationPort})`, 'quotations');
+      saveDB(); logAudit('QUOTE_REQUEST', 'quotations', q.quoteNumber, 'تقديم طلب عرض سعر بانتظار التسعير');
+      closeModal(); showToast(isAr() ? `تم إرسال طلب عرض السعر ${q.quoteNumber} للإدارة` : `Quotation inquiry ${q.quoteNumber} submitted`); render();
+    }
+
+    function openReplyPriceModal(id) {
+      const q = DB.quotations.find(x => x.id === id);
+      if (!q) return;
+      openModal(`${t('replyWithPrice')} — ${esc(q.quoteNumber)}`, `
+        <form onsubmit="saveAdminPriceReply(event,'${q.id}')" class="space-y-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border space-y-1">
+            <div><strong>${esc(t('th_merchant'))}:</strong> ${esc(DB.merchants.find(m => m.id === q.merchantId)?.commercialName || '-')}</div>
+            <div><strong>${esc(t('th_route'))}:</strong> ${esc(q.originPort)} ← ${esc(q.destinationPort)}</div>
+            <div><strong>${esc(t('th_cargo'))}:</strong> ${esc(q.cargoType)} (${esc(q.weight)} ${esc(q.weightUnit)}) • ${q.qty} × ${esc(q.containerType)} ${q.isReefer ? `❄ ${esc(q.reeferTemp)}` : ''}</div>
+            ${q.hazmat ? `<div class="text-rose-700 font-bold">⚠ ${esc(t('hazmatYes'))} ${esc(q.hazmatDetails)}</div>` : ''}
+            ${q.customerNotes ? `<div class="text-slate-600"><strong>${isAr()?'ملاحظة العميل:':'Customer Note:'}</strong> ${esc(q.customerNotes)}</div>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><label class="block font-bold mb-1">${isAr()?'السعر الإجمالي *':'Total Price *'}</label><input id="rp-price" type="number" step="0.01" required placeholder="2500" class="w-full border rounded-lg px-3 py-2 font-bold" /></div>
+            <div><label class="block font-bold mb-1">${isAr()?'العملة':'Currency'}</label><select id="rp-cur" class="w-full border rounded-lg px-3 py-2 font-bold"><option value="USD">USD</option><option value="EUR">EUR</option></select></div>
+            <div><label class="block font-bold mb-1">${isAr()?'صالح حتى':'Valid Until'}</label><input id="rp-val" type="date" value="${daysOffset(14)}" class="w-full border rounded-lg px-3 py-2" /></div>
+          </div>
+          <div><label class="block font-bold mb-1">${isAr()?'رد الإدارة وتفاصيل التسعيرة للعميل *':'Admin Reply & Pricing Notes *'}</label><textarea id="rp-reply" required rows="3" placeholder="مثال: السعر يشمل الشحن البحري ورسوم البوليصة..." class="w-full border rounded-lg px-3 py-2"></textarea></div>
+          <div class="flex justify-end gap-2 pt-2 border-t"><button type="button" onclick="closeModal()" class="px-4 py-2 border rounded-lg font-bold">${esc(t('cancel'))}</button><button type="submit" class="px-5 py-2 bg-[#0D9488] text-white rounded-lg font-bold">${isAr()?'إرسال السعر للعميل':'Send Price to Customer'}</button></div>
+        </form>
+      `);
+    }
+
+    function saveAdminPriceReply(e, id) {
+      e.preventDefault();
+      const q = DB.quotations.find(x => x.id === id);
+      if (!q) return;
+      q.price = Number(document.getElementById('rp-price').value) || 0;
+      q.currency = document.getElementById('rp-cur').value;
+      q.validUntil = document.getElementById('rp-val').value;
+      q.adminReply = document.getElementById('rp-reply').value.trim();
+      q.status = 'SENT';
+      saveDB(); logAudit('QUOTE_PRICED', 'quotations', q.quoteNumber, `الرد بالسعر ${fmtMoney(q.price, q.currency)}`);
+      closeModal(); showToast(isAr() ? `تم إرسال التسعيرة ${fmtMoney(q.price, q.currency)} للعميل` : 'Quotation sent to customer'); render();
+    }
+
+    function setQuoteStatus(id, st) {
+      const q = DB.quotations.find(x => x.id === id);
+      if (q) { q.status = st; saveDB(); logAudit('QUOTE_STATUS', 'quotations', q.quoteNumber, `Status -> ${st}`); showToast(isAr() ? 'تم تحديث حالة العرض' : 'Quotation updated'); render(); }
+    }
+
+    function convertQuoteToBooking(id) {
+      const q = DB.quotations.find(x => x.id === id);
+      if (!q) return;
+      const bk = {
+        id: genId('bk'), bookingNumber: 'BK-2026-' + Math.floor(810 + Math.random() * 180),
+        merchantId: q.merchantId, branchId: q.branchId,
+        originPort: q.originPort, destinationPort: q.destinationPort,
+        cargoType: q.cargoType, weight: q.weight, weightUnit: q.weightUnit || 'طن',
+        containerType: q.containerType, isReefer: q.isReefer, reeferTemp: q.reeferTemp,
+        hazmat: q.hazmat, hazmatDetails: q.hazmatDetails, qty: q.qty,
+        notes: `محوّل من عرض السعر ${q.quoteNumber}`, status: 'CONFIRMED', createdAt: todayStr()
+      };
+      q.status = 'CONVERTED_TO_BOOKING';
+      DB.bookings.unshift(bk);
+      saveDB(); logAudit('QUOTE_TO_BOOKING', 'bookings', bk.bookingNumber, `Converted from ${q.quoteNumber}`);
+      showToast(isAr() ? `تم تحويل العرض إلى حجز مؤكد ${bk.bookingNumber}` : `Booking ${bk.bookingNumber} created`); render();
+    }
+
+    // =========================================================================
+    // 9. MODULE: CONTAINERS SPLIT (EXPORT / IMPORT) — MODIFICATION #5
+    // =========================================================================
+    function renderContainers() {
+      const expCnt = DB.containers.filter(c => c.direction === 'EXPORT').length;
+      const impCnt = DB.containers.filter(c => c.direction === 'IMPORT').length;
+      const list = UI.containerTab === 'ALL' ? DB.containers : DB.containers.filter(c => c.direction === UI.containerTab);
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">${esc(t('nav_containers'))}</h2>
+              <p class="text-xs text-[#F3D578]/85">${isAr()?'إدارة الحاويات الصادرة (مع حالة العمولة) والحاويات الواردة':'Export Containers (with Commission Status) & Import Containers'}</p>
+            </div>
+            <button onclick="openContainerModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#B59024] text-[#081424] text-xs font-extrabold flex items-center gap-1.5 shadow-lg">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> ${esc(t('addContainer'))}
+            </button>
+          </div>
+
+          <!-- Export / Import Split Tabs -->
+          <div class="flex flex-wrap gap-2">
+            ${[
+              { id: 'EXPORT', label: t('outboundContainers'), cnt: expCnt, icon: 'arrow-up-right' },
+              { id: 'IMPORT', label: t('inboundContainers'), cnt: impCnt, icon: 'arrow-down-left' },
+              { id: 'ALL', label: t('all'), cnt: DB.containers.length, icon: 'layers' },
+            ].map(tb => `
+              <button onclick="UI.containerTab='${tb.id}';render()" class="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition ${UI.containerTab===tb.id ? 'bg-[#2563EB] text-white border border-[#F3D578]/60 shadow' : 'bg-white/90 text-[#0A192F] hover:bg-white'}">
+                <i data-lucide="${tb.icon}" class="w-3.5 h-3.5"></i>
+                <span>${esc(tb.label)}</span>
+                <span class="px-1.5 py-0.5 rounded-md text-[10px] ${UI.containerTab===tb.id ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}">${tb.cnt}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Mobile Card View -->
+          <div class="grid grid-cols-1 gap-3 md:hidden">
+            ${list.map(c => `
+              <div class="erp-card rounded-xl p-4 space-y-2.5 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="font-extrabold font-mono text-sm text-[#0A192F]">${esc(c.number)}</div>
+                    <div class="text-[11px] text-slate-500">${esc(c.type)} • ${esc(c.date)}</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold ${c.direction==='EXPORT'?'bg-blue-50 text-[#2563EB]':'bg-teal-50 text-[#0D9488]'}">${c.direction==='EXPORT'?esc(t('outboundContainers')):esc(t('inboundContainers'))}</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-600">
+                  <span>${esc(DB.merchants.find(m => m.id === c.merchantId)?.commercialName || '-')}</span>
+                  <span>${esc(t('th_seal'))}: ${esc(c.seal || '-')}</span>
+                </div>
+                ${c.direction === 'EXPORT' ? `
+                  <div class="flex items-center justify-between pt-2 border-t">
+                    <span class="font-bold text-[#0A192F]">${esc(t('th_commissionVal'))}: ${fmtMoney(c.commissionAmount, c.commissionCurrency)}</span>
+                    <button onclick="toggleCommissionStatus('${c.id}')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold border transition ${c.commissionStatus==='RECEIVED' ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-amber-50 text-amber-800 border-amber-300'}">
+                      ${c.commissionStatus === 'RECEIVED' ? '✓ ' + esc(t('commReceived')) : '⏳ ' + esc(t('commPending'))}
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Desktop Table View -->
+          <div class="hidden md:block erp-card rounded-xl overflow-x-auto">
+            <table class="w-full text-xs text-start">
+              <thead class="bg-slate-50 text-slate-600 border-b">
+                <tr>
+                  <th class="px-4 py-3 text-start">${esc(t('th_containerNo'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_direction'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_containerType'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_date'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_merchant'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_status'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_commissionStatus'))}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${list.map(c => `
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="px-4 py-3"><div class="font-extrabold font-mono text-[#0A192F]">${esc(c.number)}</div><div class="text-[10px] text-slate-500">${esc(t('th_seal'))}: ${esc(c.seal || '-')}</div></td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded font-bold text-[11px] ${c.direction==='EXPORT'?'bg-blue-50 text-[#2563EB]':'bg-teal-50 text-[#0D9488]'}">${c.direction==='EXPORT'?esc(t('outboundContainers')):esc(t('inboundContainers'))}</span></td>
+                    <td class="px-4 py-3 font-semibold">${esc(c.type)}</td>
+                    <td class="px-4 py-3">${esc(c.date)}</td>
+                    <td class="px-4 py-3">${esc(DB.merchants.find(m => m.id === c.merchantId)?.commercialName || '-')}</td>
+                    <td class="px-4 py-3">${statusBadge(c.status)}</td>
+                    <td class="px-4 py-3">
+                      ${c.direction === 'EXPORT' ? `
+                        <button onclick="toggleCommissionStatus('${c.id}')" title="${isAr()?'اضغط للتبديل':'Click to toggle'}" class="px-3 py-1 rounded-lg text-[11px] font-extrabold border transition hover:scale-[1.02] ${c.commissionStatus==='RECEIVED' ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-amber-50 text-amber-800 border-amber-300'}">
+                          ${c.commissionStatus === 'RECEIVED' ? '✓ ' + esc(t('commReceived')) : '⏳ ' + esc(t('commPending'))}
+                        </button>
+                      ` : `<span class="text-slate-400">—</span>`}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openContainerModal() {
+      openModal(t('addContainer'), `
+        <form onsubmit="saveContainerForm(event)" class="space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold mb-1">${isAr()?'القسم (صادرة / واردة) *':'Direction *'}</label>
+              <select id="cn-dir" onchange="document.getElementById('cn-comm-box').classList.toggle('hidden', this.value!=='EXPORT')" class="w-full border rounded-lg px-3 py-2 font-bold">
+                <option value="EXPORT">${esc(t('outboundContainers'))}</option>
+                <option value="IMPORT">${esc(t('inboundContainers'))}</option>
+              </select>
+            </div>
+            <div><label class="block font-bold mb-1">${esc(t('th_containerNo'))} *</label><input id="cn-num" required placeholder="MSCU1234567" class="w-full border rounded-lg px-3 py-2 font-mono uppercase" /></div>
+            <div>
+              <label class="block font-bold mb-1">${esc(t('th_containerType'))} *</label>
+              <select id="cn-type" class="w-full border rounded-lg px-3 py-2">${CONTAINER_TYPES.map(c => `<option value="${esc(c.value)}" data-reefer="${c.isReefer}">${esc(c.value)}</option>`).join('')}</select>
+            </div>
+            <div><label class="block font-bold mb-1">${esc(t('th_date'))} *</label><input id="cn-date" type="date" required value="${todayStr()}" class="w-full border rounded-lg px-3 py-2" /></div>
+            <div><label class="block font-bold mb-1">${esc(t('th_seal'))}</label><input id="cn-seal" placeholder="SL-88201" class="w-full border rounded-lg px-3 py-2" /></div>
+            <div><label class="block font-bold mb-1">${esc(t('th_merchant'))}</label><select id="cn-m" class="w-full border rounded-lg px-3 py-2">${DB.merchants.map(m => `<option value="${m.id}">${esc(m.commercialName)}</option>`).join('')}</select></div>
+          </div>
+
+          <div id="cn-comm-box" class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div><label class="block font-bold mb-1 text-amber-900">${esc(t('th_commissionVal'))}</label><input id="cn-camt" type="number" step="0.01" value="300" class="w-full border rounded-lg px-2.5 py-1.5 bg-white" /></div>
+            <div><label class="block font-bold mb-1 text-amber-900">${isAr()?'العملة':'Currency'}</label><select id="cn-ccur" class="w-full border rounded-lg px-2.5 py-1.5 bg-white"><option value="USD">USD</option><option value="EUR">EUR</option></select></div>
+            <div><label class="block font-bold mb-1 text-amber-900">${esc(t('th_commissionStatus'))}</label><select id="cn-cst" class="w-full border rounded-lg px-2.5 py-1.5 bg-white"><option value="PENDING">${esc(t('commPending'))}</option><option value="RECEIVED">${esc(t('commReceived'))}</option></select></div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2 border-t"><button type="button" onclick="closeModal()" class="px-4 py-2 border rounded-lg font-bold">${esc(t('cancel'))}</button><button type="submit" class="px-5 py-2 bg-[#2563EB] text-white rounded-lg font-bold">${esc(t('save'))}</button></div>
+        </form>
+      `);
+    }
+
+    function saveContainerForm(e) {
+      e.preventDefault();
+      const dir = document.getElementById('cn-dir').value;
+      const typeSel = document.getElementById('cn-type');
+      const rec = {
+        id: genId('cn'),
+        number: document.getElementById('cn-num').value.trim().toUpperCase(),
+        direction: dir,
+        type: typeSel.value,
+        isReefer: typeSel.options[typeSel.selectedIndex]?.getAttribute('data-reefer') === 'true',
+        seal: document.getElementById('cn-seal').value.trim(),
+        date: document.getElementById('cn-date').value,
+        weight: 22,
+        merchantId: document.getElementById('cn-m').value,
+        shipmentId: '',
+        status: dir === 'EXPORT' ? 'LOADED' : 'ARRIVED',
+        commissionAmount: dir === 'EXPORT' ? (Number(document.getElementById('cn-camt').value) || 0) : 0,
+        commissionCurrency: dir === 'EXPORT' ? document.getElementById('cn-ccur').value : 'USD',
+        commissionStatus: dir === 'EXPORT' ? document.getElementById('cn-cst').value : 'PENDING',
+        notes: ''
+      };
+      DB.containers.unshift(rec);
+      saveDB(); logAudit('CONTAINER_ADD', 'containers', rec.number, `إضافة حاوية ${dir}`);
+      closeModal(); showToast(isAr() ? (dir === 'EXPORT' ? 'تمت إضافة الحاوية الصادرة ونزلت تلقائياً في العمولات الخاصة' : 'تمت إضافة الحاوية الواردة') : 'Container added'); render();
+    }
+
+    function toggleCommissionStatus(id) {
+      const c = DB.containers.find(x => x.id === id);
+      if (!c) return;
+      c.commissionStatus = c.commissionStatus === 'RECEIVED' ? 'PENDING' : 'RECEIVED';
+      saveDB(); logAudit('COMMISSION_STATUS', 'commissions', c.number, `تحديث حالة العمولة إلى ${c.commissionStatus}`);
+      showToast(c.commissionStatus === 'RECEIVED' ? t('commReceived') : t('commPending'));
+      render();
+    }
+
+    // =========================================================================
+    // 10. MODULE: SPECIAL COMMISSIONS ("العمولات الخاصة") — MODIFICATION #6
+    // =========================================================================
+    function renderCommissions() {
+      const allExports = DB.containers.filter(c => c.direction === 'EXPORT');
+      const filtered = allExports.filter(c => {
+        if (UI.commissionFilter !== 'ALL' && c.commissionStatus !== UI.commissionFilter) return false;
+        if (UI.commissionSearch && !c.number.toLowerCase().includes(UI.commissionSearch.toLowerCase()) && !c.type.toLowerCase().includes(UI.commissionSearch.toLowerCase())) return false;
+        return true;
+      });
+
+      const recUsd = allExports.filter(c => c.commissionStatus === 'RECEIVED' && c.commissionCurrency === 'USD').reduce((a, c) => a + Number(c.commissionAmount || 0), 0);
+      const penUsd = allExports.filter(c => c.commissionStatus === 'PENDING' && c.commissionCurrency === 'USD').reduce((a, c) => a + Number(c.commissionAmount || 0), 0);
+      const recEur = allExports.filter(c => c.commissionStatus === 'RECEIVED' && c.commissionCurrency === 'EUR').reduce((a, c) => a + Number(c.commissionAmount || 0), 0);
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white flex items-center gap-2"><i data-lucide="coins" class="w-5 h-5 text-[#F3D578]"></i> ${esc(t('nav_commissions'))}</h2>
+              <p class="text-xs text-[#F3D578]/85">${isAr()?'تنزل فيه جميع الحاويات الصادرة تلقائياً مع تاريخها ونوعها وحالة استلام العمولة':'Automatically synced with all Export Containers, Dates, Types & Commission Status'}</p>
+            </div>
+            <button onclick="exportCSV(${JSON.stringify(allExports.map(c => ({ Container: c.number, Date: c.date, Type: c.type, Commission: c.commissionAmount, Currency: c.commissionCurrency, Status: c.commissionStatus })))},'special_commissions')" class="px-3.5 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4"></i> ${esc(t('exportCsv'))}
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${kpiCard(isAr()?'إجمالي الحاويات الصادرة':'Total Export Containers', allExports.length, 'package', 'navy', '')}
+            ${kpiCard(isAr()?'عمولات تم استلامها':'Received Commissions', `${fmtMoney(recUsd,'USD')}${recEur ? ' | ' + fmtMoney(recEur,'EUR') : ''}`, 'check-circle', 'teal', '')}
+            ${kpiCard(isAr()?'عمولات معلّقة':'Pending Commissions', fmtMoney(penUsd,'USD'), 'clock', 'gold', '')}
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex gap-1.5">
+              ${[
+                { id: 'ALL', label: t('all') },
+                { id: 'RECEIVED', label: t('commReceived') },
+                { id: 'PENDING', label: t('commPending') },
+              ].map(f => `<button onclick="UI.commissionFilter='${f.id}';render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${UI.commissionFilter===f.id ? 'bg-[#D4AF37] text-[#081424]' : 'bg-white/90 text-[#0A192F]'}">${esc(f.label)}</button>`).join('')}
+            </div>
+            <input value="${esc(UI.commissionSearch)}" oninput="UI.commissionSearch=this.value;render()" placeholder="${isAr()?'بحث برقم الحاوية أو النوع...':'Search container or type...'}" class="bg-white/95 border rounded-xl px-3 py-1.5 text-xs w-full sm:w-60" />
+          </div>
+
+          <!-- Mobile Card View -->
+          <div class="grid grid-cols-1 gap-3 md:hidden">
+            ${filtered.map(c => `
+              <div class="erp-card rounded-xl p-4 space-y-2 text-xs">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="font-extrabold font-mono text-sm text-[#0A192F]">${esc(c.number)}</div>
+                    <div class="text-[11px] text-slate-500">${esc(c.date)} • ${esc(c.type)}</div>
+                  </div>
+                  <button onclick="openEditCommissionModal('${c.id}')" class="p-1.5 rounded-lg bg-slate-100"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t">
+                  <div class="font-extrabold text-[#0A192F]">${fmtMoney(c.commissionAmount, c.commissionCurrency)}</div>
+                  <button onclick="toggleCommissionStatus('${c.id}')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold border ${c.commissionStatus==='RECEIVED' ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-amber-50 text-amber-800 border-amber-300'}">
+                    ${c.commissionStatus === 'RECEIVED' ? '✓ ' + esc(t('commReceived')) : '⏳ ' + esc(t('commPending'))}
+                  </button>
+                </div>
+              </div>
+            `).join('') || `<div class="erp-card rounded-xl p-8 text-center text-slate-400 text-xs">${esc(t('noData'))}</div>`}
+          </div>
+
+          <!-- Desktop Table View -->
+          <div class="hidden md:block erp-card rounded-xl overflow-x-auto">
+            <table class="w-full text-xs text-start">
+              <thead class="bg-slate-50 text-slate-600 border-b">
+                <tr>
+                  <th class="px-4 py-3 text-start">${esc(t('th_containerNo'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_date'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_containerType'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_merchant'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_commissionVal'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_commissionStatus'))}</th>
+                  <th class="px-4 py-3 text-start">${esc(t('th_actions'))}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${filtered.map(c => `
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="px-4 py-3 font-extrabold font-mono text-[#0A192F]">${esc(c.number)}</td>
+                    <td class="px-4 py-3 font-semibold">${esc(c.date)}</td>
+                    <td class="px-4 py-3">${esc(c.type)}</td>
+                    <td class="px-4 py-3">${esc(DB.merchants.find(m => m.id === c.merchantId)?.commercialName || '-')}</td>
+                    <td class="px-4 py-3 font-extrabold text-[#0A192F]">${fmtMoney(c.commissionAmount, c.commissionCurrency)}</td>
+                    <td class="px-4 py-3">
+                      <button onclick="toggleCommissionStatus('${c.id}')" class="px-3 py-1 rounded-lg text-[11px] font-extrabold border transition hover:scale-[1.02] ${c.commissionStatus==='RECEIVED' ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-amber-50 text-amber-800 border-amber-300'}">
+                        ${c.commissionStatus === 'RECEIVED' ? '✓ ' + esc(t('commReceived')) : '⏳ ' + esc(t('commPending'))}
+                      </button>
+                    </td>
+                    <td class="px-4 py-3">
+                      <button onclick="openEditCommissionModal('${c.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold">${esc(t('edit'))}</button>
+                    </td>
+                  </tr>
+                `).join('') || `<tr><td colspan="7" class="p-8 text-center text-slate-400">${esc(t('noData'))}</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openEditCommissionModal(id) {
+      const c = DB.containers.find(x => x.id === id);
+      if (!c) return;
+      openModal(`${t('nav_commissions')} — ${esc(c.number)}`, `
+        <form onsubmit="saveEditCommission(event,'${c.id}')" class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-bold mb-1">${esc(t('th_commissionVal'))}</label><input id="ec-amt" type="number" step="0.01" value="${c.commissionAmount}" class="w-full border rounded-lg px-3 py-2 font-bold" /></div>
+            <div><label class="block font-bold mb-1">${isAr()?'العملة':'Currency'}</label><select id="ec-cur" class="w-full border rounded-lg px-3 py-2"><option value="USD" ${c.commissionCurrency==='USD'?'selected':''}>USD</option><option value="EUR" ${c.commissionCurrency==='EUR'?'selected':''}>EUR</option></select></div>
+          </div>
+          <div><label class="block font-bold mb-1">${esc(t('th_commissionStatus'))}</label><select id="ec-st" class="w-full border rounded-lg px-3 py-2 font-bold"><option value="PENDING" ${c.commissionStatus==='PENDING'?'selected':''}>${esc(t('commPending'))}</option><option value="RECEIVED" ${c.commissionStatus==='RECEIVED'?'selected':''}>${esc(t('commReceived'))}</option></select></div>
+          <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal()" class="px-3.5 py-1.5 border rounded-lg font-bold">${esc(t('cancel'))}</button><button type="submit" class="px-4 py-1.5 bg-[#2563EB] text-white rounded-lg font-bold">${esc(t('save'))}</button></div>
+        </form>
+      `, 'max-w-md');
+    }
+
+    function saveEditCommission(e, id) {
+      e.preventDefault();
+      const c = DB.containers.find(x => x.id === id);
+      if (!c) return;
+      c.commissionAmount = Number(document.getElementById('ec-amt').value) || 0;
+      c.commissionCurrency = document.getElementById('ec-cur').value;
+      c.commissionStatus = document.getElementById('ec-st').value;
+      saveDB(); logAudit('COMMISSION_EDIT', 'commissions', c.number, `تحديث العمولة: ${fmtMoney(c.commissionAmount, c.commissionCurrency)} (${c.commissionStatus})`);
+      closeModal(); showToast(isAr() ? 'تم تحديث بيانات العمولة' : 'Commission updated'); render();
+    }
+
+    // =========================================================================
+    // 11. LIVE AIS TRACKING, VESSELS, MERCHANTS, SHIPMENTS, FINANCE, ETC.
+    // =========================================================================
+    function renderLiveTracking() {
+      const selVessel = DB.vessels.find(v => v.id === UI.trackVesselId) || DB.vessels[0];
+      let mapUrl = '';
+      let mapLabel = '';
+      if (UI.trackMode === 'port') {
+        mapUrl = `https://www.vesselfinder.com/aismap?zoom=${UI.trackPort.zoom}&lat=${UI.trackPort.lat}&lon=${UI.trackPort.lon}&names=true`;
+        mapLabel = UI.trackPort.name;
+      } else if (UI.trackMode === 'custom' && UI.trackCustomQuery) {
+        const q = UI.trackCustomQuery.replace(/\D/g, '');
+        mapUrl = `https://www.vesselfinder.com/aismap?${q.length >= 9 ? 'mmsi=' + q : 'imo=' + q}&zoom=9&names=true&track=true`;
+        mapLabel = `AIS Track (${q})`;
+      } else if (selVessel) {
+        mapUrl = `https://www.vesselfinder.com/aismap?imo=${selVessel.imo}&mmsi=${selVessel.mmsi}&zoom=8&names=true&track=true`;
+        mapLabel = `${selVessel.name} (IMO ${selVessel.imo})`;
+      }
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white flex items-center gap-2"><i data-lucide="radar" class="w-5 h-5 text-[#F3D578]"></i> ${esc(t('nav_tracking'))}</h2>
+              <p class="text-xs text-[#F3D578]/85">${isAr()?'خريطة AIS حية مرتبطة بأرقام IMO و MMSI':'Live AIS Map linked to real IMO & MMSI numbers'}</p>
+            </div>
+            <form onsubmit="event.preventDefault(); const v=document.getElementById('ais-q').value.trim(); if(v){UI.trackMode='custom';UI.trackCustomQuery=v;render();}" class="flex gap-1.5 w-full sm:w-auto">
+              <input id="ais-q" value="${esc(UI.trackCustomQuery)}" placeholder="${isAr()?'أدخل رقم IMO أو MMSI...':'Enter IMO or MMSI...'}" class="bg-white/95 border rounded-xl px-3 py-1.5 text-xs flex-1 sm:w-52" />
+              <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-[#2563EB] text-white text-xs font-bold">${esc(t('trackLive'))}</button>
+            </form>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${[
+              { name: 'Latakia Port (SYLTK)', lat: 35.5177, lon: 35.7720, zoom: 12 },
+              { name: 'Tartus Port (SYTTS)', lat: 34.9060, lon: 35.8730, zoom: 12 },
+              { name: 'Jebel Ali Port (AEJEA)', lat: 24.9857, lon: 55.0273, zoom: 12 },
+              { name: 'Mediterranean Sea', lat: 35.2, lon: 25.5, zoom: 5 }
+            ].map(p => `<button onclick='UI.trackMode="port";UI.trackPort=${JSON.stringify(p)};render()' class="px-3 py-1.5 rounded-xl text-xs font-bold ${UI.trackMode==='port'&&UI.trackPort.name===p.name ? 'bg-[#D4AF37] text-[#081424]' : 'bg-white/90 text-[#0A192F]'}">${esc(p.name)}</button>`).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="erp-card rounded-xl p-3.5 space-y-2">
+              <div class="text-xs font-extrabold text-[#0A192F]">${isAr()?'سفن الأسطول':'Fleet Vessels'}</div>
+              ${DB.vessels.map(v => `
+                <button onclick="UI.trackMode='vessel';UI.trackVesselId='${v.id}';render()" class="w-full p-2.5 rounded-lg border text-start text-xs ${UI.trackMode==='vessel'&&UI.trackVesselId===v.id ? 'bg-blue-50 border-[#2563EB]' : 'bg-slate-50 border-slate-200'}">
+                  <div class="font-extrabold text-[#0A192F]">${esc(v.name)}</div>
+                  <div class="text-[11px] text-slate-500">IMO: ${esc(v.imo)} • MMSI: ${esc(v.mmsi)}</div>
+                </button>
+              `).join('')}
+            </div>
+            <div class="lg:col-span-2 erp-card rounded-xl overflow-hidden flex flex-col min-h-[440px]">
+              <div class="px-4 py-2.5 bg-[#0A192F] text-white text-xs font-bold flex items-center justify-between">
+                <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> ${esc(mapLabel)}</span>
+                <span class="text-[10px] text-[#F3D578]">LIVE AIS</span>
+              </div>
+              <iframe src="${esc(mapUrl)}" class="w-full flex-1 min-h-[400px] border-0" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVessels() {
+      return `
+        <div class="space-y-4">
+          <h2 class="text-lg font-extrabold text-white">${esc(t('nav_vessels'))}</h2>
+          <div class="erp-card rounded-xl overflow-x-auto">
+            <table class="w-full text-xs text-start">
+              <thead class="bg-slate-50 text-slate-600 border-b"><tr><th class="px-4 py-3 text-start">${esc(t('th_vessel'))}</th><th class="px-4 py-3 text-start">${esc(t('th_imo'))}</th><th class="px-4 py-3 text-start">${esc(t('th_flag'))}</th><th class="px-4 py-3 text-start">${esc(t('th_status'))}</th><th class="px-4 py-3 text-start">${esc(t('th_actions'))}</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${DB.vessels.map(v => `<tr><td class="px-4 py-3 font-extrabold">${esc(v.name)}</td><td class="px-4 py-3 font-mono text-[11px]">IMO ${esc(v.imo)} / ${esc(v.mmsi)}</td><td class="px-4 py-3">${esc(v.type)} (${esc(v.flag)})</td><td class="px-4 py-3">${statusBadge(v.status)}</td><td class="px-4 py-3"><button onclick="UI.trackMode='vessel';UI.trackVesselId='${v.id}';navigate('tracking')" class="px-2.5 py-1 rounded-lg bg-teal-50 text-[#0D9488] font-bold">${esc(t('trackLive'))}</button></td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMerchants() {
+      return `
+        <div class="space-y-4">
+          <h2 class="text-lg font-extrabold text-white">${esc(t('nav_merchants'))}</h2>
+          <div class="erp-card rounded-xl overflow-x-auto">
+            <table class="w-full text-xs text-start">
+              <thead class="bg-slate-50 text-slate-600 border-b"><tr><th class="px-4 py-3 text-start">ID</th><th class="px-4 py-3 text-start">${esc(t('th_merchant'))}</th><th class="px-4 py-3 text-start">${esc(t('creditLimit'))}</th><th class="px-4 py-3 text-start">${esc(t('th_status'))}</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${byBranch(DB.merchants).map(m => `<tr><td class="px-4 py-3 font-bold text-[#2563EB]">${esc(m.code)}</td><td class="px-4 py-3"><div class="font-bold">${esc(m.commercialName)}</div><div class="text-[11px] text-slate-500">${esc(m.phone)} • ${esc(m.email)}</div></td><td class="px-4 py-3 font-bold">${fmtMoney(m.creditLimit, m.currency)}</td><td class="px-4 py-3">${statusBadge(m.status)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderShipments() {
+      const nextMap = { BOOKED: 'CARGO_RECEIVED', CARGO_RECEIVED: 'LOADED', LOADED: 'IN_TRANSIT', IN_TRANSIT: 'ARRIVED', ARRIVED: 'DELIVERED', DELIVERED: 'COMPLETED' };
+      return `
+        <div class="space-y-4">
+          <h2 class="text-lg font-extrabold text-white">${esc(t('nav_shipments'))}</h2>
+          <div class="erp-card rounded-xl overflow-x-auto">
+            <table class="w-full text-xs text-start">
+              <thead class="bg-slate-50 text-slate-600 border-b"><tr><th class="px-4 py-3 text-start">${esc(t('th_shipmentNo'))}</th><th class="px-4 py-3 text-start">${esc(t('th_merchant'))}</th><th class="px-4 py-3 text-start">${esc(t('th_route'))}</th><th class="px-4 py-3 text-start">${esc(t('th_dates'))}</th><th class="px-4 py-3 text-start">${esc(t('th_status'))}</th><th class="px-4 py-3 text-start">${esc(t('th_actions'))}</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${byBranch(DB.shipments).map(sh => {
+                  const nx = nextMap[sh.status];
+                  return `<tr><td class="px-4 py-3 font-bold text-[#2563EB]">${esc(sh.shipmentNumber)}</td><td class="px-4 py-3 font-semibold">${esc(DB.merchants.find(m => m.id === sh.merchantId)?.commercialName || '-')}</td><td class="px-4 py-3">${esc(sh.originPort)} ← ${esc(sh.destinationPort)}</td><td class="px-4 py-3">${esc(sh.etd)} ← ${esc(sh.eta)}</td><td class="px-4 py-3">${statusBadge(sh.status)}</td><td class="px-4 py-3">${nx ? `<button onclick="advanceShipment('${sh.id}','${nx}')" class="px-2.5 py-1 rounded-lg bg-[#0D9488] text-white font-bold">← ${esc(t('st_'+nx))}</button>` : '-'}</td></tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+    function advanceShipment(id, st) { const sh = DB.shipments.find(x => x.id === id); if (sh) { sh.status = st; saveDB(); showToast(isAr() ? 'تم تحديث الشحنة' : 'Shipment updated'); render(); } }
+
+    function renderFinance() {
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-extrabold text-white">${esc(t('nav_finance'))}</h2>
+            <div class="flex gap-1.5">
+              ${[{ id: 'invoices', label: isAr() ? 'الفواتير' : 'Invoices' }, { id: 'payments', label: isAr() ? 'المدفوعات' : 'Payments' }].map(tb => `<button onclick="UI.financeTab='${tb.id}';render()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${UI.financeTab===tb.id?'bg-[#D4AF37] text-[#081424]':'bg-white/90 text-[#0A192F]'}">${esc(tb.label)}</button>`).join('')}
+            </div>
+          </div>
+          ${UI.financeTab === 'invoices' ? `
+            <div class="erp-card rounded-xl overflow-x-auto">
+              <table class="w-full text-xs text-start">
+                <thead class="bg-slate-50 text-slate-600 border-b"><tr><th class="px-4 py-3 text-start">${esc(t('th_invoiceNo'))}</th><th class="px-4 py-3 text-start">${esc(t('th_merchant'))}</th><th class="px-4 py-3 text-start">${esc(t('th_dueDate'))}</th><th class="px-4 py-3 text-start">${esc(t('th_price'))}</th><th class="px-4 py-3 text-start">${esc(t('th_paid'))}</th><th class="px-4 py-3 text-start">${esc(t('th_status'))}</th><th class="px-4 py-3 text-start">${esc(t('th_actions'))}</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${byBranch(DB.invoices).map(i => `<tr><td class="px-4 py-3 font-bold">${esc(i.invoiceNumber)}</td><td class="px-4 py-3">${esc(DB.merchants.find(m => m.id === i.merchantId)?.commercialName || '-')}</td><td class="px-4 py-3">${esc(i.dueDate)}</td><td class="px-4 py-3 font-extrabold">${fmtMoney(i.totalAmount, i.currency)}</td><td class="px-4 py-3 text-emerald-700 font-bold">${fmtMoney(i.paidAmount, i.currency)}</td><td class="px-4 py-3">${statusBadge(i.status)}</td><td class="px-4 py-3">${i.status === 'DRAFT' ? `<button onclick="postInvoice('${i.id}')" class="px-2.5 py-1 rounded-lg bg-[#2563EB] text-white font-bold">${esc(t('postInvoice'))}</button>` : '-'}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `
+            <div class="erp-card rounded-xl overflow-x-auto">
+              <table class="w-full text-xs text-start">
+                <thead class="bg-slate-50 text-slate-600 border-b"><tr><th class="px-4 py-3 text-start">${esc(t('th_receiptNo'))}</th><th class="px-4 py-3 text-start">${esc(t('th_merchant'))}</th><th class="px-4 py-3 text-start">${esc(t('th_amount'))}</th><th class="px-4 py-3 text-start">${esc(t('th_allocated'))}</th><th class="px-4 py-3 text-start">${esc(t('th_status'))}</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${DB.payments.map(p => `<tr><td class="px-4 py-3 font-bold text-[#0D9488]">${esc(p.refNumber)}</td><td class="px-4 py-3">${esc(DB.merchants.find(m => m.id === p.merchantId)?.commercialName || '-')}</td><td class="px-4 py-3 font-extrabold">${fmtMoney(p.amount, p.currency)}</td><td class="px-4 py-3">${fmtMoney(p.allocatedAmount, p.currency)} / ${fmtMoney(p.amount - p.allocatedAmount, p.currency)}</td><td class="px-4 py-3">${statusBadge(p.status)}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+    function postInvoice(id) { const inv = DB.invoices.find(x => x.id === id); if (inv) { inv.status = 'POSTED'; saveDB(); logAudit('INVOICE_POSTED', 'finance', inv.invoiceNumber, 'Posted'); showToast(isAr() ? 'تم ترحيل الفاتورة' : 'Invoice posted'); render(); } }
+
+    function renderApprovals() {
+      return `
+        <div class="space-y-4">
+          <h2 class="text-lg font-extrabold text-white">${esc(t('nav_approvals'))}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${DB.approvals.map(a => `
+              <div class="erp-card p-4 rounded-xl text-xs space-y-2">
+                <div class="flex justify-between"><span class="font-extrabold">${esc(a.entityRef)}</span>${statusBadge(a.status)}</div>
+                <div class="text-slate-600">${esc(a.summary)}</div>
+                ${a.status === 'PENDING' ? `<div class="flex gap-2 pt-1"><button onclick="decideApproval('${a.id}','APPROVED')" class="px-3 py-1.5 rounded-lg bg-[#0D9488] text-white font-bold">${esc(t('approve'))}</button><button onclick="decideApproval('${a.id}','REJECTED')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 font-bold">${esc(t('reject'))}</button></div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function decideApproval(id, dec) {
+      const a = DB.approvals.find(x => x.id === id);
+      if (!a) return;
+      a.status = dec;
+      if (dec === 'APPROVED' && a.type === 'BOOKING') { const bk = DB.bookings.find(x => x.id === a.entityId); if (bk) bk.status = 'CONFIRMED'; }
+      if (dec === 'APPROVED' && a.type === 'INVOICE') { const inv = DB.invoices.find(x => x.id === a.entityId); if (inv) inv.status = 'POSTED'; }
+      saveDB(); logAudit('APPROVAL_' + dec, 'approvals', a.entityRef, dec); showToast(dec); render();
+    }
+
+    function renderDocuments() {
+      return `
+        <div class="space-y-4">
+          <h2 class="text-lg font-extrabold text-white">${esc(t('nav_documents'))}</h2>
+          <div class="erp-card rounded-xl overflow-x-auto">
+            <table class="w-full text-xs text-start">
+              <thead class="bg-slate-50 text-slate-600 border-b"><tr><th class="px-4 py-3 text-start">#</th><th class="px-4 py-3 text-start">${isAr()?'النوع':'Type'}</th><th class="px-4 py-3 text-start">${esc(t('th_shipmentNo'))}</th><th class="px-4 py-3 text-start">${esc(t('th_date'))}</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">${DB.documents.map(d => `<tr><td class="px-4 py-3 font-bold">${esc(d.docNumber)}</td><td class="px-4 py-3">${esc(d.type)}</td><td class="px-4 py-3 text-[#2563EB] font-semibold">${esc(DB.shipments.find(s => s.id === d.shipmentId)?.shipmentNumber || '-')}</td><td class="px-4 py-3">${esc(d.date)}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTickets() {
+      return `
+        <div class="space-y-4">
+          <h2 class="text-lg font-extrabold text-white">${esc(t('nav_tickets'))}</h2>
+          <div class="space-y-3">${DB.tickets.map(tk => `<div class="erp-card p-4 rounded-xl text-xs space-y-2"><div class="flex justify-between font-extrabold"><span>${esc(tk.caseId)} — ${esc(tk.category)}</span>${statusBadge(tk.status)}</div>${tk.replies.map(r => `<div class="p-2 bg-slate-50 rounded"><strong>${esc(r.sender)}:</strong> ${esc(r.text)}</div>`).join('')}</div>`).join('')}</div>
+        </div>
+      `;
+    }
+
+    function renderReports() {
+      const rows = DB.shipments.map(sh => {
+        const rev = DB.charges.filter(c => c.shipmentId === sh.id && c.type === 'BILLABLE').reduce((a, c) => a + c.amount, 0);
+        const cost = DB.charges.filter(c => c.shipmentId === sh.id && c.type === 'INTERNAL_COST').reduce((a, c) => a + c.amount, 0);
+        const cur = DB.charges.find(c => c.shipmentId === sh.id)?.currency || 'USD';
+        return { Shipment: sh.shipmentNumber, Revenue: rev, Cost: cost, NetProfit: rev - cost, Currency: cur, Status: sh.status };
+      });
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between"><h2 class="text-lg font-extrabold text-white">${esc(t('nav_reports'))}</h2><button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-[#D4AF37] text-[#081424] text-xs font-extrabold">${esc(t('print'))}</button></div>
+          <div class="erp-card rounded-xl overflow-x-auto">
+            <table class="w-full text-xs text-start">
+              <thead class="bg-slate-50 text-slate-600 border-b"><tr><th class="px-4 py-3 text-start">${esc(t('th_shipmentNo'))}</th><th class="px-4 py-3 text-start">${esc(t('postedRevenue'))}</th><th class="px-4 py-3 text-start">${esc(t('internalCosts'))}</th><th class="px-4 py-3 text-start">${esc(t('netProfit'))}</th><th class="px-4 py-3 text-start">${esc(t('th_status'))}</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">${rows.map(r => `<tr><td class="px-4 py-3 font-bold text-[#2563EB]">${esc(r.Shipment)}</td><td class="px-4 py-3">${fmtMoney(r.Revenue, r.Currency)}</td><td class="px-4 py-3">${fmtMoney(r.Cost, r.Currency)}</td><td class="px-4 py-3 font-extrabold text-[#0D9488]">${fmtMoney(r.NetProfit, r.Currency)}</td><td class="px-4 py-3">${statusBadge(r.Status)}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAudit() {
+      return `
+        <div class="space-y-4">
+          <h2 class="text-lg font-extrabold text-white">${esc(t('nav_audit'))}</h2>
+          <div class="erp-card rounded-xl overflow-x-auto">
+            <table class="w-full text-xs text-start">
+              <thead class="bg-slate-50 text-slate-600 border-b"><tr><th class="px-4 py-3 text-start">${esc(t('th_date'))}</th><th class="px-4 py-3 text-start">${isAr()?'المستخدم':'User'}</th><th class="px-4 py-3 text-start">${isAr()?'الإجراء':'Action'}</th><th class="px-4 py-3 text-start">${isAr()?'التفاصيل':'Details'}</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">${DB.auditLogs.map(l => `<tr><td class="px-4 py-3 text-slate-500">${esc(l.time)}</td><td class="px-4 py-3 font-bold">${esc(l.user)}</td><td class="px-4 py-3"><span class="px-2 py-0.5 rounded bg-slate-100 font-bold">${esc(l.action)}</span></td><td class="px-4 py-3">${esc(l.details)}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSettings() {
+      return `
+        <div class="space-y-4 max-w-3xl">
+          <h2 class="text-lg font-extrabold text-white">${esc(t('nav_settings'))}</h2>
+          <div class="erp-card p-5 rounded-xl space-y-4 text-xs">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="exportJsonBackup()" class="px-4 py-2 rounded-lg bg-[#0D9488] text-white font-bold">${isAr()?'تصدير نسخة احتياطية JSON':'Export JSON Backup'}</button>
+              <button onclick="DB=getSeedData();saveDB();showToast('Reset');render()" class="px-4 py-2 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold">${isAr()?'استعادة البيانات الافتراضية':'Reset Demo Data'}</button>
+            </div>
+            <div class="border-t pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              ${['Supabase / PostgreSQL', 'WhatsApp Business API', 'Satellite AIS API'].map(n => `<div class="p-3 rounded-lg bg-slate-50 border"><div class="font-bold">${n}</div><span class="inline-block mt-1 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">${esc(t('requiresConfig'))}</span></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `ocean_pro_backup_${todayStr()}.json`; a.click(); URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 12. ISOLATED CUSTOMER PORTAL WORKSPACE
+    // =========================================================================
+    function renderCustomerPortal() {
+      const m = DB.merchants.find(x => x.id === UI.portalMerchantId) || DB.merchants[0];
+      const myQuotes = DB.quotations.filter(q => q.merchantId === m.id);
+      const myBooks = DB.bookings.filter(b => b.merchantId === m.id);
+      const myShips = DB.shipments.filter(s => s.merchantId === m.id);
+
+      return `
+        <div class="min-h-screen flex flex-col">
+          <header class="glass-header text-white sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#D4AF37] to-[#9A7716] flex items-center justify-center"><i data-lucide="anchor" class="w-4 h-4 text-[#081424]"></i></div>
+                <div><div class="font-extrabold text-sm">${esc(t('brand'))} <span class="text-[#F3D578] text-xs">| ${esc(t('role_portal'))}</span></div><div class="text-[11px] text-slate-300">${esc(m.commercialName)}</div></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <select onchange="UI.portalMerchantId=this.value;render()" class="bg-white/10 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg border border-white/15">${DB.merchants.map(x => `<option value="${x.id}" class="text-slate-900" ${x.id===m.id?'selected':''}>${esc(x.commercialName)}</option>`).join('')}</select>
+                <button onclick="switchRole('admin')" class="px-3 py-1.5 rounded-lg bg-[#2563EB] text-xs font-bold">${isAr()?'الإدارة':'ERP'}</button>
+              </div>
+            </div>
+          </header>
+          <div class="max-w-7xl w-full mx-auto px-4 py-5 space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openRequestQuoteModal('${m.id}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#B59024] text-[#081424] text-xs font-extrabold">+ ${esc(t('requestQuoteUser'))}</button>
+              <button onclick="openBookingModal('${m.id}')" class="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-bold">+ ${esc(t('addBooking'))}</button>
+            </div>
+            <div class="erp-card rounded-xl p-4 space-y-2.5 text-xs">
+              <div class="font-extrabold text-[#0A192F]">${esc(t('nav_quotations'))} (${myQuotes.length})</div>
+              ${myQuotes.map(q => `
+                <div class="p-3 rounded-lg bg-slate-50 border flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <strong>${esc(q.quoteNumber)}</strong> • ${esc(q.originPort)} ← ${esc(q.destinationPort)} • ${esc(q.cargoType)}
+                    ${q.price ? `<div class="font-extrabold text-[#2563EB] mt-0.5">${fmtMoney(q.price, q.currency)} — ${esc(q.adminReply)}</div>` : `<div class="text-amber-700 font-bold mt-0.5">${esc(t('st_PENDING_PRICING'))}</div>`}
+                  </div>
+                  <div class="flex gap-1.5">
+                    ${q.status === 'SENT' ? `<button onclick="setQuoteStatus('${q.id}','ACCEPTED')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">${esc(t('acceptOffer'))}</button><button onclick="setQuoteStatus('${q.id}','REJECTED')" class="px-3 py-1 rounded-lg bg-rose-600 text-white font-bold">${esc(t('rejectOffer'))}</button>` : statusBadge(q.status)}
+                  </div>
+                </div>
+              `).join('') || `<div class="text-slate-400">${esc(t('noData'))}</div>`}
+            </div>
+            <div class="erp-card rounded-xl p-4 space-y-2 text-xs">
+              <div class="font-extrabold text-[#0A192F]">${esc(t('nav_bookings'))} (${myBooks.length}) • ${esc(t('nav_shipments'))} (${myShips.length})</div>
+              ${myBooks.map(b => `<div class="p-2.5 rounded-lg bg-slate-50 border flex justify-between"><span><strong>${esc(b.bookingNumber)}</strong> • ${esc(b.cargoType)} (${b.qty} × ${esc(b.containerType)})</span>${statusBadge(b.status)}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
